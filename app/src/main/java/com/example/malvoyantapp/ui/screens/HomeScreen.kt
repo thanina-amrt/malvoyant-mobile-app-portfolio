@@ -2,7 +2,9 @@ package com.example.malvoyantapp.ui.screens
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Text
@@ -10,54 +12,59 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.font.FontWeight
+
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.example.malvoyantapp.ui.theme.AppColors
+import com.example.malvoyantapp.ui.theme.Typography
 
 @Composable
-fun HomeScreen() {
+fun HomeScreen(onNavigationClick: () -> Unit) {
     val context = LocalContext.current
-    var selectedButton by remember { mutableStateOf("") }
 
     Column(
         modifier = Modifier
             .fillMaxSize()
             .background(AppColors.PrimaryBlue),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(24.dp)
+        verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        Spacer(modifier = Modifier.height(64.dp))
+        Spacer(modifier = Modifier.height(100.dp))
 
         Text(
             text = "Accueil",
             color = AppColors.AccentYellow,
-            fontSize = 36.sp,
+            style = Typography.titleLarge,
             modifier = Modifier.padding(bottom = 32.dp)
         )
 
-        val buttons = listOf("Urgence", "Navigation", "Mes Dispositifs", "Settings", "Aidant")
+        val buttons = listOf("Urgence", "Navigation", "Aide visuelle", "Mes Dispositifs", "Settings", "Aidant")
 
         buttons.forEach { buttonText ->
             Button(
-                onClick = { selectedButton = buttonText },
+                onClick = {
+                    if (buttonText == "Navigation") {
+                        onNavigationClick()
+                    }
+                },
                 modifier = Modifier
-                    .padding(horizontal = 24.dp, vertical = 8.dp)
+                    .padding(horizontal = 2.dp, vertical = 2.dp)
                     .fillMaxWidth()
                     .height(80.dp)
                     .border(
                         width = 2.dp,
-                        color = if (selectedButton == buttonText) AppColors.AccentYellow else AppColors.White
+                        color = AppColors.White,
+                        shape = RoundedCornerShape(8.dp)
                     ),
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = androidx.compose.ui.graphics.Color.Transparent
-                )
+                    containerColor = androidx.compose.ui.graphics.Color.Transparent,
+                    contentColor = AppColors.White
+                ),
+
             ) {
                 Text(
                     text = buttonText,
                     color = AppColors.White,
-                    fontSize = 24.sp,
-                    fontWeight = if (selectedButton == buttonText) FontWeight.Bold else FontWeight.Normal
+                    style = Typography.bodyLarge
                 )
             }
         }
