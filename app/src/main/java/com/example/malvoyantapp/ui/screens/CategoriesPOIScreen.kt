@@ -17,6 +17,12 @@ import androidx.compose.ui.unit.dp
 import com.example.malvoyantapp.ui.theme.AppColors
 import com.example.malvoyantapp.ui.theme.Typography
 
+
+
+
+
+
+
 @Composable
 fun CategoriesPOIScreen(onBackClick: () -> Unit) {
     Column(
