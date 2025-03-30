@@ -8,6 +8,7 @@ import androidx.activity.enableEdgeToEdge
 
 import com.example.malvoyantapp.ui.screens.PointDepartScreen
 import androidx.compose.runtime.*
+import com.example.malvoyantapp.core.PhoneUtils
 import com.example.malvoyantapp.ui.screens.*
 
 import com.example.malvoyantapp.ui.theme.MalvoyantAppTheme
@@ -15,39 +16,16 @@ import com.example.malvoyantapp.ui.theme.MalvoyantAppTheme
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        try {
-            enableEdgeToEdge()
-            setContent {
-                MalvoyantAppTheme {
-
-                    var currentScreen by remember { mutableStateOf("Home") }
-
-                    when (currentScreen) {
-                        "Home" -> HomeScreen(
-                            onNavigationClick = { currentScreen = "Navigation" }
-                        )
-                        "Navigation" -> NavigationScreen(
-                            onBackClick = { currentScreen = "Home" },
-                            onPointDepartClick = { currentScreen = "PointDepart" }
-                        )
-                        "PointDepart" -> PointDepartScreen(
-                            onBackClick = { currentScreen = "Navigation" },
-                            onPointInteretClick = { currentScreen = "CategoriesPOI" }
-                        )
-                        "CategoriesPOI" -> CategoriesPOIScreen(
-                            onBackClick = { currentScreen = "PointDepart" },
-
-                        )
-                    }
+        setContent {
+            UrgenceScreen(
+                onEmergencyButtonClick = {
+                    PhoneUtils.makePhoneCall(this,"0555454797")
+                    PhoneUtils.sendSms(this,"0555454797","hey you")
                 }
+            )
 
-            }
-        } catch (e: Exception) {
-            Log.e("MainActivity", "Error in onCreate", e)
         }
+
+
     }
 }
-
-            /*
-
-             */
