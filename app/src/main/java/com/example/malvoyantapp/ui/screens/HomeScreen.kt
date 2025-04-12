@@ -18,7 +18,9 @@ import com.example.malvoyantapp.ui.theme.AppColors
 import com.example.malvoyantapp.ui.theme.Typography
 
 @Composable
-fun HomeScreen(onNavigationClick: () -> Unit) {
+fun HomeScreen(
+    onNavigationClick: () -> Unit,
+    onDispositifStateClick: () -> Unit  ){
     val context = LocalContext.current
 
     Column(
@@ -44,6 +46,9 @@ fun HomeScreen(onNavigationClick: () -> Unit) {
                 onClick = {
                     if (buttonText == "Navigation") {
                         onNavigationClick()
+                    }
+                    else if (buttonText == "Mes Dispositifs") {
+                        onDispositifStateClick()
                     }
                 },
                 modifier = Modifier
