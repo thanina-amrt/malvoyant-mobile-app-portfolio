@@ -58,7 +58,7 @@ fun UrgenceScreen(onEmergencyButtonClick: () -> Unit) {
                 if (isButtonEnabled) {
                     onEmergencyButtonClick()
                     isButtonEnabled = false
-                    // Réactiver le bouton après 5 secondes pour éviter les clics multiples
+
                     Handler(Looper.getMainLooper()).postDelayed({ isButtonEnabled = true }, 5000)
                 }
             },
@@ -67,11 +67,11 @@ fun UrgenceScreen(onEmergencyButtonClick: () -> Unit) {
                 containerColor = Color(0xFF2B3F8E),
                 contentColor = Color.White
             ),
-            border = BorderStroke(2.dp, Color.Red), // Adding the red stroke
+            border = BorderStroke(2.dp, Color.Red),
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 16.dp)
-                .weight(0.4f) // This will make the button take more vertical space
+                .weight(0.4f)
         ) {
             Box(
                 contentAlignment = Alignment.Center,
@@ -89,7 +89,7 @@ fun UrgenceScreen(onEmergencyButtonClick: () -> Unit) {
             }
         }
 
-        // Added a spacer at the bottom to balance the layout
+
         Box(modifier = Modifier.weight(0.1f))
     }
 }

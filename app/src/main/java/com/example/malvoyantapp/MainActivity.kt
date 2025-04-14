@@ -17,11 +17,11 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
-            UrgenceScreen(
-                onEmergencyButtonClick = {
-                    PhoneUtils.makePhoneCall(this,"0555454797")
-                    PhoneUtils.sendSms(this,"0555454797","hey you")
-                }
+            AidantScreen(
+                onCallClick = {
+                    PhoneUtils.makePhoneCall(this, "0555454797")
+                },
+                onChangeAidantClick = {}
             )
 
         }

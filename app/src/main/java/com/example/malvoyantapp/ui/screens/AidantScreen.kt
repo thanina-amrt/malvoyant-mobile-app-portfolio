@@ -33,10 +33,10 @@ fun AidantScreen(
             .background(Color(0xFF3748A5)),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        // Title
+
         Text(
             text = "Aidant",
-            color = Color(0xFFFFD700), // Golden yellow
+            color = Color(0xFFFFD700),
             fontSize = 28.sp,
             fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center,
@@ -45,7 +45,7 @@ fun AidantScreen(
                 .padding(top = 24.dp, bottom = 24.dp)
         )
 
-        // Call Button
+
         OutlinedButton(
             onClick = onCallClick,
             shape = RoundedCornerShape(8.dp),
@@ -68,7 +68,7 @@ fun AidantScreen(
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        // Information Text
+
         Text(
             text = "Informations sur votre aidant",
             color = Color.White,
@@ -76,7 +76,7 @@ fun AidantScreen(
             modifier = Modifier.padding(bottom = 8.dp)
         )
 
-        // Name Card
+
         Button(
             onClick = { },
             shape = RoundedCornerShape(8.dp),
@@ -109,17 +109,17 @@ fun AidantScreen(
 
         Spacer(modifier = Modifier.height(8.dp))
 
-        // Email Card
+
         Button(
             onClick = { },
             shape = RoundedCornerShape(8.dp),
             colors = ButtonDefaults.buttonColors(
-                containerColor = Color(0xFF1E3A8A), // Slightly darker blue for email section
+                containerColor = Color(0xFF1E3A8A),
                 contentColor = Color.White
             ),
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp)
+                .padding(horizontal = 2.dp)
         ) {
             Text(
                 text = "Email:",
@@ -135,27 +135,18 @@ fun AidantScreen(
                 textAlign = TextAlign.Center,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(bottom = 8.dp)
+                    
             )
         }
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        // Status text
-        Text(
-            text = "État: Accepté",
-            color = Color(0xFF32CD32), // Bright green
-            fontSize = 16.sp,
-            fontWeight = FontWeight.Medium
-        )
 
-        Spacer(modifier = Modifier.height(16.dp))
 
-        // Change Helper Button
         OutlinedButton(
             onClick = onChangeAidantClick,
             shape = RoundedCornerShape(8.dp),
-            border = BorderStroke(1.dp, Color(0xFFFFD700)), // Golden yellow border
+            border = BorderStroke(1.dp, Color(0xFFFFD700)),
             colors = ButtonDefaults.outlinedButtonColors(
                 containerColor = Color(0xFF3748A5),
                 contentColor = Color.White
