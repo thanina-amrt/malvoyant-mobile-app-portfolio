@@ -2,7 +2,7 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
-
+    id("com.google.gms.google-services")
     id("org.jetbrains.kotlin.kapt")
 
 }
@@ -13,7 +13,7 @@ android {
 
     defaultConfig {
         applicationId = "com.example.malvoyantapp"
-        minSdk = 24
+        minSdk = 26
         targetSdk = 35
         versionCode = 1
         versionName = "1.0"
@@ -53,6 +53,7 @@ dependencies {
     implementation(libs.androidx.ui.tooling.preview)
     implementation(libs.androidx.material3)
     implementation(libs.androidx.core)
+    implementation(libs.firebase.database.ktx)
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
@@ -67,11 +68,15 @@ dependencies {
     implementation("androidx.compose.runtime:runtime:1.6.1")
     implementation("androidx.core:core-ktx:1.12.0")
 
-
+    implementation("org.jitsi.react:jitsi-meet-sdk:+") {
+        isTransitive = true
+    }
     implementation("androidx.navigation:navigation-compose:2.7.7")
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.6.0")
 
     implementation(libs.okhttp)
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.analytics)
 
 
     implementation("androidx.room:room-runtime:2.5.0")

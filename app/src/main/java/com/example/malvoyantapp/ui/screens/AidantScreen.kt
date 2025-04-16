@@ -2,22 +2,16 @@ package com.example.malvoyantapp.ui.screens
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -27,6 +21,8 @@ fun AidantScreen(
     onCallClick: () -> Unit,
     onChangeAidantClick: () -> Unit
 ) {
+    var emailValue by remember { mutableStateOf("") }
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -45,7 +41,6 @@ fun AidantScreen(
                 .padding(top = 24.dp, bottom = 24.dp)
         )
 
-
         OutlinedButton(
             onClick = onCallClick,
             shape = RoundedCornerShape(8.dp),
@@ -56,18 +51,17 @@ fun AidantScreen(
             ),
             modifier = Modifier
                 .fillMaxWidth()
+                .height(230.dp) // 🔵 updated height
                 .padding(horizontal = 16.dp)
         ) {
             Text(
                 text = "Appel",
-                fontSize = 18.sp,
-                fontWeight = FontWeight.Medium,
-                modifier = Modifier.padding(vertical = 8.dp)
+                fontSize = 22.sp,
+                fontWeight = FontWeight.Medium
             )
         }
 
         Spacer(modifier = Modifier.height(16.dp))
-
 
         Text(
             text = "Informations sur votre aidant",
@@ -75,7 +69,6 @@ fun AidantScreen(
             fontSize = 14.sp,
             modifier = Modifier.padding(bottom = 8.dp)
         )
-
 
         Button(
             onClick = { },
@@ -107,41 +100,46 @@ fun AidantScreen(
             }
         }
 
-        Spacer(modifier = Modifier.height(8.dp))
-
-
-        Button(
-            onClick = { },
-            shape = RoundedCornerShape(8.dp),
-            colors = ButtonDefaults.buttonColors(
-                containerColor = Color(0xFF1E3A8A),
-                contentColor = Color.White
-            ),
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 2.dp)
-        ) {
-            Text(
-                text = "Email:",
-                fontSize = 16.sp,
-                textAlign = TextAlign.Center,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(top = 8.dp)
-            )
-            Text(
-                text = "It_amirat@esi.dz",
-                fontSize = 16.sp,
-                textAlign = TextAlign.Center,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    
-            )
-        }
-
         Spacer(modifier = Modifier.height(16.dp))
 
+        Text(
+            text = "Email:",
+            color = Color.White,
+            fontSize = 16.sp,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp)
+                .padding(bottom = 4.dp),
+            textAlign = TextAlign.Start
+        )
 
+        OutlinedTextField(
+            value = emailValue,
+            onValueChange = { emailValue = it },
+            placeholder = {
+                Text(
+                    "Entrez l'email de l'aidant",
+                    color = Color.White.copy(alpha = 0.7f)
+                )
+            },
+            singleLine = true,
+            shape = RoundedCornerShape(8.dp),
+            colors = TextFieldDefaults.colors(
+                focusedContainerColor = Color(0xFF1E3A8A),
+                unfocusedContainerColor = Color(0xFF1E3A8A),
+                focusedTextColor = Color.White,
+                unfocusedTextColor = Color.White,
+                focusedIndicatorColor = Color(0xFFFFD700),
+                unfocusedIndicatorColor = Color(0xFFFFD700)
+            ),
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(100.dp) // 🟨 updated height
+                .padding(horizontal = 16.dp)
+        )
+
+        Spacer(modifier = Modifier.height(24.dp))
 
         OutlinedButton(
             onClick = onChangeAidantClick,
@@ -153,13 +151,13 @@ fun AidantScreen(
             ),
             modifier = Modifier
                 .fillMaxWidth()
+                .height(100.dp) // 🟩 updated height
                 .padding(horizontal = 16.dp)
         ) {
             Text(
                 text = "Changer l'aidant",
                 fontSize = 16.sp,
-                fontWeight = FontWeight.Medium,
-                modifier = Modifier.padding(vertical = 8.dp)
+                fontWeight = FontWeight.Medium
             )
         }
     }

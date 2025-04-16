@@ -17,3 +17,4 @@ class DeviceStateRepository {
     fun close() {
         webSocketClient.close()
     }
+}

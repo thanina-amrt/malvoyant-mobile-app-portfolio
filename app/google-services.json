@@ -1,0 +1,68 @@
+{
+  "project_info": {
+    "project_number": "282446669787",
+    "firebase_url": "https://videocallfunctionnality-default-rtdb.firebaseio.com",
+    "project_id": "videocallfunctionnality",
+    "storage_bucket": "videocallfunctionnality.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:282446669787:android:7fe089c18876352ff169fe",
+        "android_client_info": {
+          "package_name": "com.example.aidant"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCgb6mHz0O5zxtyfu__9yR0q3YgxZNCk4I"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:282446669787:android:5dd2e26f854d61a6f169fe",
+        "android_client_info": {
+          "package_name": "com.example.malvoyantapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCgb6mHz0O5zxtyfu__9yR0q3YgxZNCk4I"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:282446669787:android:afbff3fe9f255793f169fe",
+        "android_client_info": {
+          "package_name": "com.example.test_parametres"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCgb6mHz0O5zxtyfu__9yR0q3YgxZNCk4I"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

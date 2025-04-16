@@ -29,12 +29,7 @@ object PhoneUtils {
         }
     }
 
-    /**
-     * Send SMS to the specified number with the specified message
-     * @param context Application context
-     * @param phoneNumber Recipient's phone number
-     * @param message SMS content
-     */
+
     fun sendSms(context: Context, phoneNumber: String, message: String) {
         if (ContextCompat.checkSelfPermission(context, Manifest.permission.SEND_SMS) == PackageManager.PERMISSION_GRANTED) {
             val smsManager = SmsManager.getDefault()
