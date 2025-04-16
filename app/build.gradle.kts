@@ -5,6 +5,8 @@ plugins {
 
     id("org.jetbrains.kotlin.kapt")
 
+    id("com.google.gms.google-services")
+
 }
 
 android {
@@ -71,7 +73,6 @@ dependencies {
 
     implementation(libs.okhttp)
 
-
     implementation("androidx.room:room-runtime:2.5.0")
     kapt("androidx.room:room-compiler:2.5.0")
     implementation("androidx.room:room-ktx:2.5.0")
@@ -79,5 +80,11 @@ dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.7.3")
     implementation("com.google.code.gson:gson:2.10.1")
+    implementation("org.json:json:20210307")
+
+    implementation("io.socket:socket.io-client:2.0.0")
+
+    implementation(platform("com.google.firebase:firebase-bom:33.12.0"))
+
 
 }

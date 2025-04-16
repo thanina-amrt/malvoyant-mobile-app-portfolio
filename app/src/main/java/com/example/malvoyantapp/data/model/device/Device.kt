@@ -9,5 +9,7 @@ data class Device(
     val type: DeviceType,
     val operationalStatus: OperationalStatus,
     val connectionStatus: ConnectionStatus,
+    val mpuStatus: MpuStatus,
+    val ultrasonicStatus: UltrasonicStatus,
     val batteryLevel: Int
 )

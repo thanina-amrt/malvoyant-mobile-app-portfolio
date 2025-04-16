@@ -13,20 +13,18 @@ import androidx.compose.foundation.layout.padding
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.example.malvoyantapp.data.model.AppDatabase
 import com.example.malvoyantapp.ui.screens.*
 import com.example.malvoyantapp.ui.theme.MalvoyantAppTheme
-import com.example.malvoyantapp.viewModels.DeviceStateViewModel
 import com.example.malvoyantapp.viewModels.DevicesViewModel
 
 class MainActivity : ComponentActivity() {
 
-    private val viewModel: DeviceStateViewModel by viewModels()
     private val devicesViewModel: DevicesViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         try {
-            viewModel.connect()
             enableEdgeToEdge()
             setContent {
                 MalvoyantAppTheme {

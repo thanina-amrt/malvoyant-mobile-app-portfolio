@@ -39,14 +39,23 @@ fun DevicesScreen(viewModel: DevicesViewModel) {
             modifier = Modifier.padding(bottom = 32.dp)
         )
 
-        LazyColumn(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
-        ) {
-            items(devices) { device ->
-                DeviceCard(device = device)
+        if (devices.isEmpty()) {
+            Text(
+                text = "Aucun dispositif trouvé",
+                color = AppColors.White,
+                style = Typography.bodyLarge,
+                modifier = Modifier.padding(16.dp)
+            )
+        } else {
+            LazyColumn(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp)
+            ) {
+                items(devices) { device ->
+                    DeviceCard(device = device)
+                }
             }
         }
     }
@@ -68,28 +77,85 @@ fun DeviceCard(device: Device) {
     ) {
         Column(
             modifier = Modifier
+                .fillMaxWidth()
                 .padding(16.dp)
         ) {
+            // Serial Number en haut
             Text(
-                text = "Type: ${device.type}",
-                color = AppColors.White,
-                style = Typography.bodyLarge
+                text = device.serialNumber.toString(),
+                color = AppColors.AccentYellow,
+                style = Typography.titleMedium,
+                modifier = Modifier.fillMaxWidth()
             )
-            Spacer(modifier = Modifier.height(8.dp))
+
+            Spacer(modifier = Modifier.height(12.dp))
+
+            // Information en 2x2
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    DeviceInfoItem(
+                        label = "Type",
+                        value = device.type.toString(),
+                        modifier = Modifier.weight(1f)
+                    )
+                    DeviceInfoItem(
+                        label = "État",
+                        value = device.operationalStatus.toString(),
+                        modifier = Modifier.weight(1f)
+                    )
+                }
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    DeviceInfoItem(
+                        label = "Connexion",
+                        value = device.connectionStatus.toString(),
+                        modifier = Modifier.weight(1f)
+                    )
+                    DeviceInfoItem(
+                        label = "Batterie",
+                        value = "${device.batteryLevel}%",
+                        modifier = Modifier.weight(1f)
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun DeviceInfoItem(
+    label: String,
+    value: String,
+    modifier: Modifier = Modifier
+) {
+    Card(
+        modifier = modifier,
+        colors = CardDefaults.cardColors(
+            containerColor = AppColors.White.copy(alpha = 0.1f)
+        ),
+        shape = RoundedCornerShape(4.dp)
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 8.dp, vertical = 4.dp)
+        ) {
             Text(
-                text = "État: ${device.operationalStatus}",
+                text = label,
                 color = AppColors.White,
-                style = Typography.bodyLarge
+                style = Typography.bodyMedium
             )
-            Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Connexion: ${device.connectionStatus}",
-                color = AppColors.White,
-                style = Typography.bodyLarge
-            )
-            Spacer(modifier = Modifier.height(8.dp))
-            Text(
-                text = "Batterie: ${device.batteryLevel}%",
+                text = value,
                 color = AppColors.White,
                 style = Typography.bodyLarge
             )

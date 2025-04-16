@@ -1,0 +1,191 @@
+package com.example.testsocket
+
+import android.os.Bundle
+import android.util.Log
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.compose.foundation.layout.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import io.socket.client.IO
+import io.socket.client.Socket
+import org.json.JSONObject
+import java.net.URISyntaxException
+
+class MainActivity : ComponentActivity() {
+    private lateinit var socket: Socket
+    private val TAG = "SocketIO"
+
+    data class AccelData(val x: Double, val y: Double, val z: Double)
+    data class GyroData(val x: Double, val y: Double, val z: Double)
+    data class MpuData(val accel: AccelData, val gyro: GyroData, val timestamp: Long)
+
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        setupSocketConnection()
+
+        setContent {
+            MainScreen(
+                onRequestMpuData = { socket.emit("mpu_request") },
+                onRequestState = { socket.emit("request_state") }
+            )
+        }
+    }
+
+    @Composable
+    fun MainScreen(onRequestMpuData: () -> Unit,onRequestState: () -> Unit) {
+        var distance by remember { mutableStateOf(0.0) }
+        var batteryStatus by remember { mutableStateOf("") }
+        var mpuStatus by remember { mutableStateOf("") }
+        var systemStatus by remember { mutableStateOf("") }
+
+        var mpuData by remember { mutableStateOf<MpuData?>(null) }
+
+        LaunchedEffect(Unit) {
+            socket.on("distance_update") { args ->
+                if (args[0] != null) {
+                    val data = args[0] as JSONObject
+                    //Log.d(TAG, "State update received: $data")
+                    runOnUiThread {
+                        distance = data.getDouble("distance")
+                    }
+                }
+            }
+
+            socket.on("state_update") { args ->
+                if (args[0] != null) {
+                    val state = args[0] as JSONObject
+
+                    Log.d(TAG, "State update received: $state")
+                    runOnUiThread {
+                        batteryStatus = state.getString("battery")
+                        mpuStatus = state.getString("mpu_status")
+                        systemStatus = state.getString("status")
+                    }
+                }
+            }
+            socket.on("mpu_data") { args ->
+                if (args[0] != null) {
+                    val data = args[0] as JSONObject
+                    val mpuJson = data.getJSONObject("mpu")
+                    val accelJson = mpuJson.getJSONObject("accel")
+                    val gyroJson = mpuJson.getJSONObject("gyro")
+
+                    runOnUiThread {
+                        mpuData = MpuData(
+                            AccelData(
+                                accelJson.getDouble("x"),
+                                accelJson.getDouble("y"),
+                                accelJson.getDouble("z")
+                            ),
+                            GyroData(
+                                gyroJson.getDouble("x"),
+                                gyroJson.getDouble("y"),
+                                gyroJson.getDouble("z")
+                            ),
+                            mpuJson.getLong("timestamp")
+                        )
+                    }
+                }
+            }
+        }
+
+        Surface(
+            modifier = Modifier.fillMaxSize(),
+            color = MaterialTheme.colorScheme.background
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(16.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(16.dp)
+            ) {
+                Text(
+                    text = "Distance: $distance cm",
+                    style = MaterialTheme.typography.headlineMedium
+                )
+
+                Card(
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Column(
+                        modifier = Modifier.padding(16.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Text("System Status: $systemStatus")
+                        Text("Battery: $batteryStatus")
+                        Text("MPU Status: $mpuStatus")
+                    }
+                }
+
+                // MPU Data Card
+                mpuData?.let { data ->
+                    Card(
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(16.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            Text("MPU Data", style = MaterialTheme.typography.titleMedium)
+                            Text("Accelerometer:")
+                            Text("X: ${data.accel.x}, Y: ${data.accel.y}, Z: ${data.accel.z}")
+                            Text("Gyroscope:")
+                            Text("X: ${data.gyro.x}, Y: ${data.gyro.y}, Z: ${data.gyro.z}")
+                        }
+                    }
+                }
+
+                Button(
+                    onClick = onRequestMpuData,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text("Request MPU Data")
+                }
+                Button(
+                    onClick = onRequestState,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text("Request State")
+                }
+            }
+        }
+    }
+
+    private fun setupSocketConnection() {
+        try {
+            val options = IO.Options().apply {
+                forceNew = true
+                reconnection = true
+            }
+
+            socket = IO.socket("http://10.0.2.2:5000", options)
+
+            socket.on(Socket.EVENT_CONNECT) {
+                Log.d(TAG, "Socket connected")
+                socket.emit("request_state")
+                socket.emit("request_distance")
+            }
+
+            socket.on(Socket.EVENT_DISCONNECT) {
+                Log.d(TAG, "Socket disconnected")
+            }
+
+            socket.connect()
+
+        } catch (e: URISyntaxException) {
+            Log.e(TAG, "Socket connection error: ${e.message}")
+        }
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        socket.disconnect()
+    }
+}

@@ -25,4 +25,18 @@ class Converters {
 
     @TypeConverter
     fun toConnectionStatus(value: String): ConnectionStatus = ConnectionStatus.valueOf(value)
+
+    // MpuStatus
+    @TypeConverter
+    fun fromMpuStatus(status: MpuStatus): String = status.name
+
+    @TypeConverter
+    fun toMpuStatus(value: String): MpuStatus = MpuStatus.valueOf(value)
+
+    // UltrasonicStatus
+    @TypeConverter
+    fun fromUltrasonicStatus(status: UltrasonicStatus): String = status.name
+
+    @TypeConverter
+    fun toUltrasonicStatus(value: String): UltrasonicStatus = UltrasonicStatus.valueOf(value)
 }
