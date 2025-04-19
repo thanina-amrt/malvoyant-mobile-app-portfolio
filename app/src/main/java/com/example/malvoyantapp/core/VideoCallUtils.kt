@@ -23,6 +23,31 @@ object VideoCallUtils {
     fun initialize() {
         database = FirebaseDatabase.getInstance()
         callsRef = database.getReference("calls")
+
+        // Initialiser Jitsi Meet avec les paramètres optimisés
+        initializeJitsiMeet()
+    }
+
+    private fun initializeJitsiMeet() {
+        try {
+            val options = JitsiMeetConferenceOptions.Builder()
+                .setServerURL(URL("https://meet.jit.si"))
+                .setFeatureFlag("prejoinpage.enabled", false)  // Désactiver la page de pré-jointure
+                .setFeatureFlag("pip.enabled", true)
+                .setFeatureFlag("invite.enabled", false)
+                .setFeatureFlag("recording.enabled", false)
+                .setFeatureFlag("live-streaming.enabled", false)
+                .setFeatureFlag("call-integration.enabled", false)
+                .setFeatureFlag("lobby-mode.enabled", false)   // Désactiver le mode lobby (salle d'attente)
+                .setFeatureFlag("meeting-password.enabled", false) // Désactiver les mots de passe
+                .setFeatureFlag("p2p.enabled", true)           // Activer le mode P2P
+                .setFeatureFlag("p2p.preferred", true)         // Préférer le mode P2P
+                .build()
+
+            org.jitsi.meet.sdk.JitsiMeet.setDefaultConferenceOptions(options)
+        } catch (e: Exception) {
+            Log.e(TAG, "Erreur lors de l'initialisation de Jitsi Meet", e)
+        }
     }
 
     fun cleanup() {
@@ -35,7 +60,6 @@ object VideoCallUtils {
     }
 
     fun initiateCall(context: Context) {
-
         currentCallId = "videocallkotlintest"
 
         val callData = mapOf(
@@ -43,7 +67,8 @@ object VideoCallUtils {
             "callee" to CALLEE_ID,
             "status" to "ringing",
             "timestamp" to ServerValue.TIMESTAMP,
-            "roomId" to currentCallId
+            "roomId" to currentCallId,
+            "isEmergency" to true  // Indique que c'est un appel d'urgence
         )
 
         val newCallRef = callsRef.child(currentCallId!!)
@@ -59,7 +84,6 @@ object VideoCallUtils {
             }
         }
     }
-
 
     private fun listenForCallResponse(context: Context, callRef: DatabaseReference) {
         callStatusListener = callRef.child("status").addValueEventListener(object : ValueEventListener {
@@ -104,6 +128,15 @@ object VideoCallUtils {
                 .setRoom(roomId)
                 .setAudioMuted(false)
                 .setVideoMuted(false)
+                .setFeatureFlag("lobby-mode.enabled", false)  // Désactiver le mode lobby
+                .setFeatureFlag("p2p.enabled", true)          // Activer le mode P2P
+                .setFeatureFlag("prejoinpage.enabled", false) // Désactiver la page d'attente
+                .setFeatureFlag("toolbox.enabled", true)      // Garder les contrôles actifs
+                .setFeatureFlag("welcomepage.enabled", false) // Désactiver la page d'accueil
+                .setFeatureFlag("startWithAudioMuted", false) // Démarrer avec audio activé
+                .setFeatureFlag("startWithVideoMuted", false) // Démarrer avec vidéo activée
+                .setFeatureFlag("subject", "Appel d'urgence") // Définir le sujet de la réunion
+                .setFeatureFlag("moderator.enabled", true)
                 .build()
 
             JitsiMeetActivity.launch(context, options)

@@ -4,10 +4,10 @@
     <selectionStates>
       <SelectionState runConfigName="app">
         <option name="selectionMode" value="DROPDOWN" />
-        <DropdownSelection timestamp="2025-04-14T20:51:23.129751900Z">
+        <DropdownSelection timestamp="2025-04-16T09:18:51.015443900Z">
           <Target type="DEFAULT_BOOT">
             <handle>
-              <DeviceId pluginId="PhysicalDevice" identifier="serial=R58XB0E3WZR" />
+              <DeviceId pluginId="LocalEmulator" identifier="path=C:\Users\pcplaza\.android\avd\Medium_Phone_API_35.avd" />
             </handle>
           </Target>
         </DropdownSelection>

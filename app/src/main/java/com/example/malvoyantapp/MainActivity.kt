@@ -1,5 +1,6 @@
 package com.example.malvoyantapp
 
+import SettingsScreen
 import android.os.Bundle
 import android.util.Log
 import androidx.activity.ComponentActivity
@@ -29,22 +30,27 @@ class MainActivity : ComponentActivity() {
 //                },
 //                onChangeAidantClick = {}
 //            )
-//            SettingsScreen (
-//                onBackClick = {}
-//            )
-            Surface(
-                modifier = Modifier.fillMaxSize(),
-                color = MaterialTheme.colorScheme.background
-            ) {
-                VideoCallScreen(
-                    onCallButtonClick = {
-                        VideoCallUtils.initiateCall(this)
-                    }
-                )
-            }
+           SettingsScreen (
+               onBackClick = {}
+           )}}}
+//            Surface(
+//                modifier = Modifier.fillMaxSize(),
+//                color = MaterialTheme.colorScheme.background
+//            ) {
+//                VideoCallScreen(
+//                    onCallButtonClick = {
+//                        VideoCallUtils.initiateCall(this)
+//                    }
+//                )
+//            }
+//
+//        }
+//
+//
+//    }
+//    override fun onDestroy() {
+//        // Nettoyer les ressources lors de la fermeture de l'application
+//        VideoCallUtils.cleanup()
+//        super.onDestroy()
+//    }
 
-        }
-
-
-    }
-}

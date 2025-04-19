@@ -1,5 +1,3 @@
-package com.example.malvoyantapp.ui.screens
-
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -9,19 +7,34 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.malvoyantapp.data.model.AppDatabase
+import com.example.malvoyantapp.data.repository.SettingsRepository
 import com.example.malvoyantapp.ui.components.DoubleClickToggleButton
 import com.example.malvoyantapp.ui.components.SettingsButton
+import com.example.malvoyantapp.viewModels.SettingsViewModel
+import com.example.malvoyantapp.viewModels.SettingsViewModelFactory
 
 @Composable
 fun SettingsScreen(onBackClick: () -> Unit) {
-    // États pour chaque bouton
-    var isVocalActive by remember { mutableStateOf(true) }
-    var isHapticActive by remember { mutableStateOf(false) }
-    var isSmsActive by remember { mutableStateOf(false) }
+    // Get application context
+    val context = LocalContext.current
+
+    // Initialize the database, repository, and viewModel directly
+    val scope = rememberCoroutineScope()
+    val database = remember { AppDatabase.getDatabase(context, scope) }
+
+    val repository = remember { SettingsRepository(database.settingsPreferenceDao()) }
+    val settingsViewModel: SettingsViewModel = viewModel(
+        factory = SettingsViewModelFactory(repository)
+    )
+
+    // Collect settings from StateFlow
+    val settings by settingsViewModel.settings.collectAsState()
 
     Column(
         modifier = Modifier
@@ -41,21 +54,21 @@ fun SettingsScreen(onBackClick: () -> Unit) {
 
         DoubleClickToggleButton(
             label = "Guidage Vocal",
-            isActive = isVocalActive,
-            onToggle = { isVocalActive = !isVocalActive },
+            isActive = settings.isVocalActive,
+            onToggle = { settingsViewModel.toggleVocalGuidance(!settings.isVocalActive) },
             activeBorderColor = Color(0xFFFFD700)
         )
 
         DoubleClickToggleButton(
             label = "Guidage Haptique",
-            isActive = isHapticActive,
-            onToggle = { isHapticActive = !isHapticActive }
+            isActive = settings.isHapticActive,
+            onToggle = { settingsViewModel.toggleHapticGuidance(!settings.isHapticActive) }
         )
 
         DoubleClickToggleButton(
             label = "Envoi de SMS automatique",
-            isActive = isSmsActive,
-            onToggle = { isSmsActive = !isSmsActive }
+            isActive = settings.isSmsActive,
+            onToggle = { settingsViewModel.toggleSmsAutoSend(!settings.isSmsActive) }
         )
 
         // Bouton d'infos
