@@ -1,0 +1,5 @@
+package com.example.malvoyantapp.utils
+
+object Constants {
+    const val SUPABASE_API_KEY = "API_KEY_HERE"
+}

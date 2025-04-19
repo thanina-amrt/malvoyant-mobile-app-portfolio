@@ -55,6 +55,7 @@ fun DevicesScreen(viewModel: DevicesViewModel) {
             ) {
                 items(devices) { device ->
                     DeviceCard(device = device)
+
                 }
             }
         }
@@ -82,7 +83,7 @@ fun DeviceCard(device: Device) {
         ) {
             // Serial Number en haut
             Text(
-                text = device.serialNumber.toString(),
+                text = ("Serial number : ${device.serialNumber.toString()}"),
                 color = AppColors.AccentYellow,
                 style = Typography.titleMedium,
                 modifier = Modifier.fillMaxWidth()
@@ -90,42 +91,36 @@ fun DeviceCard(device: Device) {
 
             Spacer(modifier = Modifier.height(12.dp))
 
-            // Information en 2x2
             Column(
                 modifier = Modifier.fillMaxWidth(),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    DeviceInfoItem(
-                        label = "Type",
-                        value = device.type.toString(),
-                        modifier = Modifier.weight(1f)
-                    )
-                    DeviceInfoItem(
-                        label = "État",
-                        value = device.operationalStatus.toString(),
-                        modifier = Modifier.weight(1f)
-                    )
-                }
-
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    DeviceInfoItem(
-                        label = "Connexion",
-                        value = device.connectionStatus.toString(),
-                        modifier = Modifier.weight(1f)
-                    )
-                    DeviceInfoItem(
-                        label = "Batterie",
-                        value = "${device.batteryLevel}%",
-                        modifier = Modifier.weight(1f)
-                    )
-                }
+                DeviceInfoItem(
+                    label = "Type",
+                    value = device.type.toString(),
+                    modifier = Modifier.fillMaxWidth()
+                )
+                DeviceInfoItem(
+                    label = "État",
+                    value = device.operationalStatus.toString(),
+                    modifier = Modifier.fillMaxWidth()
+                )
+                DeviceInfoItem(
+                    label = "Connexion",
+                    value = device.connectionStatus.toString(),
+                    modifier = Modifier.fillMaxWidth()
+                )
+                DeviceInfoItem(
+                    label = "Ultrasonic / Mpu Status",
+                    value = ("ultrasonic : ${device.ultrasonicStatus.toString()} " +
+                            "\nmpu : ${device.mpuStatus.toString()}"),
+                    modifier = Modifier.fillMaxWidth()
+                )
+                DeviceInfoItem(
+                    label = "Batterie",
+                    value = "${device.batteryLevel}%",
+                    modifier = Modifier.fillMaxWidth()
+                )
             }
         }
     }

@@ -14,5 +14,7 @@
 .cxx
 local.properties
 
+/app/src/main/java/com/example/malvoyantapp/utils/Constants.kt
+
 # Keep empty folders
 !/**/.gitkeep

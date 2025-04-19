@@ -10,7 +10,7 @@ import com.example.malvoyantapp.data.model.device.Device
 import com.example.malvoyantapp.data.model.device.DeviceDao
 
 
-@Database(entities = [Device::class], version = 2)
+@Database(entities = [Device::class], version = 3)
 @TypeConverters(Converters::class)
 abstract class AppDatabase : RoomDatabase() {
     abstract fun deviceDao(): DeviceDao
