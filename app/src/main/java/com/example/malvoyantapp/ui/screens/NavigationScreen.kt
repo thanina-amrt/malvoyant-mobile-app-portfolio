@@ -17,7 +17,8 @@ import com.example.malvoyantapp.ui.theme.Typography
 @Composable
 fun NavigationScreen(
     onBackClick: () -> Unit,
-    onPointDepartClick: () -> Unit
+    onPointDepartClick: () -> Unit,
+    onStartNavigationClick: () -> Unit
 ) {
 
     Column(
@@ -48,8 +49,10 @@ fun NavigationScreen(
                 onClick = {
                     if (buttonText == "Point de depart") {
                         onPointDepartClick()
+                    } else if (buttonText == "Navigation") {
+                        onStartNavigationClick()
                     }
-                          },
+                  },
                 modifier = Modifier
                     .padding(horizontal = 2.dp, vertical = 2.dp)
                     .fillMaxWidth()

@@ -20,7 +20,10 @@ import androidx.navigation.compose.rememberNavController
 import com.example.malvoyantapp.ui.screens.*
 import com.example.malvoyantapp.ui.theme.MalvoyantAppTheme
 import com.example.malvoyantapp.viewModels.DevicesViewModel
+import com.example.malvoyantapp.viewModels.NavigationViewModel
 import com.google.firebase.FirebaseApp
+
+import org.koin.androidx.compose.koinViewModel
 
 class MainActivity : ComponentActivity() {
 
@@ -91,6 +94,9 @@ class MainActivity : ComponentActivity() {
                                     onBackClick = { navController.popBackStack() },
                                     onPointDepartClick = {
                                         navController.navigate(Route.PointDepart.toString())
+                                    },
+                                    onStartNavigationClick = {
+                                        navController.navigate(Route.Itineraire.toString())
                                     }
                                 )
                             }
@@ -99,7 +105,8 @@ class MainActivity : ComponentActivity() {
                                     onBackClick = { navController.popBackStack() },
                                     onPointInteretClick = {
                                         navController.navigate(Route.CategoriesPOI.toString())
-                                    }
+                                    },
+
                                 )
                             }
                             composable(Route.CategoriesPOI.toString()) {
@@ -109,6 +116,13 @@ class MainActivity : ComponentActivity() {
                             }
                             composable(Route.Devices.toString()) {
                                 DevicesScreen(viewModel = devicesViewModel)
+                            }
+                            composable(Route.Itineraire.toString()) {
+                                val navigationViewModel: NavigationViewModel = koinViewModel() 
+                                ItineraireScreen(
+                                    viewModel = navigationViewModel,
+                                    onBackClick = { navController.popBackStack() }
+                                )
                             }
                         }
                     }

@@ -79,13 +79,13 @@ dependencies {
     implementation("androidx.compose.runtime:runtime-livedata:1.6.1")
     implementation("androidx.compose.runtime:runtime:1.6.1")
     implementation("androidx.core:core-ktx:1.12.0")
-    implementation(platform("com.google.firebase:firebase-bom:32.7.2"))
+
     implementation("com.google.firebase:firebase-messaging-ktx")
 
     implementation("androidx.navigation:navigation-compose:2.7.7")
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.6.0")
 
-    implementation(libs.okhttp)
+   
 
     implementation("androidx.room:room-runtime:2.5.0")
     kapt("androidx.room:room-compiler:2.5.0")
@@ -96,9 +96,24 @@ dependencies {
     implementation("com.google.code.gson:gson:2.10.1")
     implementation("org.json:json:20210307")
 
-    implementation("io.socket:socket.io-client:2.0.0")
+    implementation("io.socket:socket.io-client:2.1.0")
 
     implementation(platform("com.google.firebase:firebase-bom:33.12.0"))
 
+
+    // Koin
+    implementation("io.insert-koin:koin-android:3.5.0")
+    implementation("io.insert-koin:koin-androidx-compose:3.5.0")
+    //implementation("io.insert-koin:koin-androidx-viewmodel:3.5.0")
+
+    // Mockito pour le mocking
+    testImplementation("org.mockito:mockito-core:5.10.0")
+    testImplementation("org.mockito.kotlin:mockito-kotlin:5.2.1")
+    androidTestImplementation("org.mockito:mockito-android:5.10.0")
+    androidTestImplementation("org.mockito.kotlin:mockito-kotlin:5.2.1")
+    
+
+    androidTestImplementation("androidx.compose.ui:ui-test-junit4:1.6.1")
+    debugImplementation("androidx.compose.ui:ui-test-manifest:1.6.1")
 
 }
