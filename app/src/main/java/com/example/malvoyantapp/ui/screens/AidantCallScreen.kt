@@ -10,15 +10,18 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.malvoyantapp.core.PhoneUtils
 
 @Composable
 fun AidantCallScreen(
     onBackClick: () -> Unit
 ) {
+    val context = LocalContext.current
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -45,7 +48,9 @@ fun AidantCallScreen(
         )
 
         OutlinedButton(
-            onClick = { /* Appel audio logic */ },
+            onClick = {
+                PhoneUtils.makePhoneCall(context, "666")
+            },
             shape = RoundedCornerShape(8.dp),
             border = BorderStroke(1.dp, Color.White),
             colors = ButtonDefaults.outlinedButtonColors(
