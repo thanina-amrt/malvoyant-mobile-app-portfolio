@@ -14,6 +14,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
 import com.example.malvoyantapp.core.VideoCallUtils
+import com.example.malvoyantapp.ui.screens.GuidageHaptiqueScreen
+
 import com.example.malvoyantapp.ui.screens.VideoCallScreen
 
 
@@ -30,9 +32,8 @@ class MainActivity : ComponentActivity() {
 //                },
 //                onChangeAidantClick = {}
 //            )
-           SettingsScreen (
-               onBackClick = {}
-           )}}}
+          AppNavigation()
+        }}}
 //            Surface(
 //                modifier = Modifier.fillMaxSize(),
 //                color = MaterialTheme.colorScheme.background
