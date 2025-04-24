@@ -22,29 +22,81 @@ class DevicesViewModel(application: Application) : AndroidViewModel(application)
     private val _devices = MutableStateFlow<List<Device>>(emptyList())
     val devices: StateFlow<List<Device>> = _devices
 
+    private val _navigationDistance = MutableStateFlow<String>("")
+    val navigationDistance: StateFlow<String> = _navigationDistance
+
+    private val _mpuData = MutableStateFlow<JSONObject?>(null)
+    val mpuData: StateFlow<JSONObject?> = _mpuData
+
+    private val _wifiData = MutableStateFlow<JSONObject?>(null)
+    val wifiData: StateFlow<JSONObject?> = _wifiData
+
+    private val _connectionState = MutableStateFlow<Boolean>(false)
+    val connectionState: StateFlow<Boolean> = _connectionState
+
     init {
         try {
             val database = AppDatabase.getDatabase(application)
             repository = DeviceRepositoryImpl(database.deviceDao())
             loadDevices()
-            connectToServer()
+            discoverAndConnect()
         } catch (e: Exception) {
             Log.e("DevicesViewModel", "Error initializing ViewModel", e)
             _devices.value = emptyList()
         }
     }
 
+    private fun discoverAndConnect() {
+        webSocketService.discoverServer { serverAddress ->
+            Log.d("DevicesViewModel", "Server discovered at: $serverAddress")
+            connectToServer()
+        }
+    }
+
     private fun connectToServer() {
-        webSocketService.connect("ws://10.0.2.2:5000") { deviceData ->
-            updateDeviceFromServer(deviceData)
+        webSocketService.connect(
+            onStateUpdate = { deviceData ->
+                updateDeviceFromServer(deviceData)
+            },
+            onDistanceUpdate = { distanceData ->
+                viewModelScope.launch {
+                    _navigationDistance.value = distanceData.optString("distance", "")
+                    Log.d("DevicesViewModel", "Distance update: ${_navigationDistance.value}")
+                }
+            },
+            onMpuData = { mpuData ->
+                viewModelScope.launch {
+                    _mpuData.value = mpuData
+                    Log.d("DevicesViewModel", "MPU data update: $mpuData")
+                }
+            },
+            onWifiData = { wifiData ->
+                viewModelScope.launch {
+                    _wifiData.value = wifiData
+                    Log.d("DevicesViewModel", "WiFi data update: $wifiData")
+                }
+            }
+        )
+        updateConnectionState()
+    }
+
+    private fun updateConnectionState() {
+        viewModelScope.launch {
+            _connectionState.value = webSocketService.isConnected()
         }
     }
 
     private fun updateDeviceFromServer(data: JSONObject) {
         viewModelScope.launch(Dispatchers.IO) {
             try {
+                val deviceId = data.optInt("device_id", -1)
+                if (deviceId == -1) {
+                    Log.e("DevicesViewModel", "Invalid device ID received from server")
+                    return@launch
+                }
+
                 val device = Device(
-                    serialNumber = repository.getFirstDevice()?.serialNumber ?: 123,
+                    deviceId = deviceId,
                     batteryLevel = data.optString("battery", "0%")
                         .replace("%", "").toIntOrNull() ?: 0,
                     mpuStatus = when(data.optString("mpu_status")) {
@@ -57,14 +109,21 @@ class DevicesViewModel(application: Application) : AndroidViewModel(application)
                     },
                     operationalStatus = when(data.optString("status")) {
                         "en service" -> OperationalStatus.EN_SERVICE
-                        else -> OperationalStatus.EN_MAINTENANCE
+                        else -> OperationalStatus.EN_PANNE
                     },
-                    connectionStatus = ConnectionStatus.ACTIVE,
-                    type = DeviceType.RASPBERRY_PI
+                    connectionStatus = if (webSocketService.isConnected()) 
+                        ConnectionStatus.ACTIVE 
+                    else 
+                        ConnectionStatus.INACTIVE
                 )
-                Log.d("WebSocket", device.batteryLevel.toString())
-
-                repository.updateDevice(device)
+                val existingDevice = repository.getDevice(deviceId)
+                if (existingDevice == null) {
+                    repository.insertDevice(device)
+                    Log.d("DevicesViewModel", "New device inserted: $device")
+                } else {
+                    repository.updateDevice(device)
+                    Log.d("DevicesViewModel", "Device updated: $device")
+                }
                 loadDevices()
             } catch (e: Exception) {
                 Log.e("DevicesViewModel", "Error updating device", e)
@@ -83,6 +142,24 @@ class DevicesViewModel(application: Application) : AndroidViewModel(application)
                 _devices.value = emptyList()
             }
         }
+    }
+
+    fun startNavigation() {
+        webSocketService.startNavigation()
+        Log.d("DevicesViewModel", "Navigation started")
+    }
+
+    fun stopNavigation() {
+        webSocketService.stopNavigation()
+        Log.d("DevicesViewModel", "Navigation stopped")
+    }
+
+    fun isNavigating() = webSocketService.isNavigating()
+
+    fun isConnected() = webSocketService.isConnected()
+
+    fun reconnect() {
+        discoverAndConnect()
     }
 
     override fun onCleared() {

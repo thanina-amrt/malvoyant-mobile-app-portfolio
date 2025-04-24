@@ -5,13 +5,14 @@ import androidx.room.TypeConverter
 
 class Converters {
 
+    /*
     // DeviceType
     @TypeConverter
     fun fromDeviceType(type: DeviceType): String = type.name
 
     @TypeConverter
     fun toDeviceType(value: String): DeviceType = DeviceType.valueOf(value)
-
+    */
     // OperationalStatus
     @TypeConverter
     fun fromOperationalStatus(status: OperationalStatus): String = status.name

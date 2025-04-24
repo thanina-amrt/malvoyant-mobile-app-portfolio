@@ -24,8 +24,8 @@ interface DeviceDao {
     @Query("SELECT * FROM Device LIMIT 1")
     fun getFirstDevice(): Device?
 
-    @Query("SELECT * FROM Device WHERE serialNumber = :serialNumber")
-    fun getDevice(serialNumber: Int): Device?
+    @Query("SELECT * FROM Device WHERE deviceId = :deviceId")
+    fun getDevice(deviceId: Int): Device?
 
     @Update
     fun updateDevice(device: Device)

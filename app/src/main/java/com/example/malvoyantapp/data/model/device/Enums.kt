@@ -17,8 +17,7 @@ enum class DeviceType {
 
 enum class OperationalStatus {
     EN_SERVICE,
-    EN_VEILLE,
-    EN_MAINTENANCE
+    EN_PANNE,
 }
 
 enum class ConnectionStatus {
@@ -28,10 +27,8 @@ enum class ConnectionStatus {
 
 enum class MpuStatus {
     OK ,
-    EN_PANNE,
-    ERROR
+    EN_PANNE
 }
-
 
 enum class UltrasonicStatus {
     OK ,

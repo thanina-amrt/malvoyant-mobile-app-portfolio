@@ -2,78 +2,67 @@ package com.example.malvoyantapp.viewModels
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.malvoyantapp.data.model.navigation.InstructionType
-import com.example.malvoyantapp.data.model.navigation.NavigationInstruction
-import com.example.malvoyantapp.data.repository.NavigationRepository
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
+import com.example.malvoyantapp.navigation.NavigationServiceHelper
+import com.example.malvoyantapp.navigation.NavigationInstruction
+import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 import org.json.JSONObject
-import org.koin.core.component.KoinComponent
 
 class NavigationViewModel(
-    private val navigationRepository: NavigationRepository
-) : ViewModel(), KoinComponent {
+    private val devicesViewModel: DevicesViewModel
+) : ViewModel() {
+    sealed class NavigationState {
+        object Navigating : NavigationState()
+        object Recalculating : NavigationState()
+        object Arrived : NavigationState()
+        data class Error(val message: String) : NavigationState()
+    }
 
-    private val _navigationState = MutableStateFlow<NavigationState>(NavigationState.Idle)
+    private val _navigationState = MutableStateFlow<NavigationState>(NavigationState.Navigating)
     val navigationState: StateFlow<NavigationState> = _navigationState
 
     private val _currentInstruction = MutableStateFlow<NavigationInstruction?>(null)
     val currentInstruction: StateFlow<NavigationInstruction?> = _currentInstruction
 
     init {
-        startNavigation()
-        observeInstructions()
+        devicesViewModel.startNavigation() 
+        observeDeviceData()
     }
 
-    private fun startNavigation() {
+    private fun observeDeviceData() {
+        viewModelScope.launch {
+            combine(
+                devicesViewModel.navigationDistance,
+                devicesViewModel.mpuData,
+                devicesViewModel.wifiData
+            ) { distance, mpuData, wifiData ->
+                Triple(distance, mpuData, wifiData)
+            }.collect { (distance, mpuData, wifiData) ->
+                if (mpuData != null && wifiData != null) {
+                    processNavigation(distance, mpuData, wifiData)
+                }
+            }
+        }
+    }
+
+    private fun processNavigation(distance: String, mpuData: JSONObject, wifiData: JSONObject) {
         viewModelScope.launch {
             try {
-                navigationRepository.connectToNavigationService()
+                val instruction = NavigationServiceHelper.processNavigationData(
+                    distance = distance,
+                    mpuData = mpuData,
+                    wifiData = wifiData
+                )
+                _currentInstruction.value = instruction
                 _navigationState.value = NavigationState.Navigating
             } catch (e: Exception) {
-                _navigationState.value = NavigationState.Error("Failed to connect: ${e.message}")
+                _navigationState.value = NavigationState.Error(e.message ?: "Erreur de navigation")
             }
         }
     }
 
-    private fun observeInstructions() {
-        viewModelScope.launch {
-            navigationRepository.getCurrentInstruction().collect { instruction ->
-                _currentInstruction.value = instruction
-                updateNavigationState(instruction)
-            }
-        }
-    }
-
-    private fun updateNavigationState(instruction: NavigationInstruction?) {
-        instruction?.let {
-            when (it.type) {
-                InstructionType.DESTINATION_REACHED -> _navigationState.value = NavigationState.Arrived
-                InstructionType.RECALCULATING -> _navigationState.value = NavigationState.Recalculating
-                else -> _navigationState.value = NavigationState.Navigating
-            }
-        }
-    }
-
-    fun updateUserLocation(latitude: Double, longitude: Double) {
-        navigationRepository.sendUserLocation(latitude, longitude)
-    }
-
-    fun reportObstacle(latitude: Double, longitude: Double, type: String) {
-        val obstacleData = JSONObject().apply {
-            put("latitude", latitude)
-            put("longitude", longitude)
-            put("type", type)
-        }
-        navigationRepository.sendObstacleDetected(obstacleData)
-    }
-
-    sealed class NavigationState {
-        object Idle : NavigationState()
-        object Navigating : NavigationState()
-        object Recalculating : NavigationState()
-        object Arrived : NavigationState()
-        data class Error(val message: String) : NavigationState()
+    override fun onCleared() {
+        super.onCleared()
+        devicesViewModel.stopNavigation()
     }
 }

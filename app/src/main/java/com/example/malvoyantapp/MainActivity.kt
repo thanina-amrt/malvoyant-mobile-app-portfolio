@@ -118,7 +118,7 @@ class MainActivity : ComponentActivity() {
                                 DevicesScreen(viewModel = devicesViewModel)
                             }
                             composable(Route.Itineraire.toString()) {
-                                val navigationViewModel: NavigationViewModel = koinViewModel() 
+                                val navigationViewModel: NavigationViewModel = koinViewModel()
                                 ItineraireScreen(
                                     viewModel = navigationViewModel,
                                     onBackClick = { navController.popBackStack() }

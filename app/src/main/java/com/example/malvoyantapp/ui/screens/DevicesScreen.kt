@@ -83,7 +83,7 @@ fun DeviceCard(device: Device) {
         ) {
             // Serial Number en haut
             Text(
-                text = ("Serial number : ${device.serialNumber.toString()}"),
+                text = ("Device id : ${device.deviceId.toString()}"),
                 color = AppColors.AccentYellow,
                 style = Typography.titleMedium,
                 modifier = Modifier.fillMaxWidth()
@@ -95,11 +95,6 @@ fun DeviceCard(device: Device) {
                 modifier = Modifier.fillMaxWidth(),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                DeviceInfoItem(
-                    label = "Type",
-                    value = device.type.toString(),
-                    modifier = Modifier.fillMaxWidth()
-                )
                 DeviceInfoItem(
                     label = "État",
                     value = device.operationalStatus.toString(),

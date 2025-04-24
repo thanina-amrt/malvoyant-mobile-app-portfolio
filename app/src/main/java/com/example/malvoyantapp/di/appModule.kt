@@ -1,7 +1,5 @@
 package com.example.malvoyantapp.di
 
-import com.example.malvoyantapp.data.repository.NavigationRepository
-import com.example.malvoyantapp.data.network.SocketManager
 import com.example.malvoyantapp.viewModels.NavigationViewModel
 import org.koin.androidx.viewmodel.dsl.viewModel
 import org.koin.dsl.module
@@ -14,5 +12,6 @@ val appModule = module {
     single { NavigationRepository(get()) }
     
     // ViewModels
+    single { DevicesViewModel(get()) }
     viewModel { NavigationViewModel(get()) }
 }
