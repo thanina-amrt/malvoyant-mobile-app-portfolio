@@ -160,4 +160,15 @@ object PhoneUtils {
             else -> false
         }
     }
+    fun handleEmergency(context: Context, phoneNumber: String) {
+        sendLocationSms(
+            context,
+            phoneNumber,
+            "HELP! I need urgent assistance!"
+        )
+        makePhoneCall(context, phoneNumber)
+    }
+
+
+
 }

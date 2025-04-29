@@ -45,7 +45,7 @@ fun DoubleClickToggleButton(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 32.dp, vertical = 6.dp)
-            .height(56.dp)
+            .height(100.dp)
     ) {
         Text(
             text = buttonText,

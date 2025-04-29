@@ -20,7 +20,7 @@ import com.example.malvoyantapp.viewModels.SettingsViewModel
 import com.example.malvoyantapp.viewModels.SettingsViewModelFactory
 
 @Composable
-fun SettingsScreen(onBackClick: () -> Unit) {
+fun SettingsScreen(onBackClick: () -> Unit,onHapticDetailClick: () -> Unit) {
     // Get application context
     val context = LocalContext.current
 
@@ -71,10 +71,12 @@ fun SettingsScreen(onBackClick: () -> Unit) {
             onToggle = { settingsViewModel.toggleSmsAutoSend(!settings.isSmsActive) }
         )
 
-        // Bouton d'infos
-        SettingsButton(text = "Details sur le guidage haptique")
+        SettingsButton(
+            text = "Details sur le guidage haptique",
+            onClick = onHapticDetailClick
+        )
 
-        Spacer(modifier = Modifier.height(24.dp))
+        Spacer(modifier = Modifier.height(60.dp))
 
         OutlinedButton(
             onClick = onBackClick,
@@ -87,12 +89,13 @@ fun SettingsScreen(onBackClick: () -> Unit) {
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 32.dp)
-                .height(56.dp)
+                .height(100.dp)
         ) {
             Text(
                 text = "Retour",
                 fontSize = 20.sp,
                 fontWeight = FontWeight.Medium
+
             )
         }
     }

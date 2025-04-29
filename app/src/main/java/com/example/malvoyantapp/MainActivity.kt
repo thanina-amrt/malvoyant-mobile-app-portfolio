@@ -18,8 +18,7 @@ import androidx.core.app.ActivityCompat
 
 class MainActivity : ComponentActivity() {
 
-    // Define emergency contact number
-    private val emergencyContactNumber = "112" // Change to your emergency number
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -33,7 +32,7 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ) {
-                    MainNavigation()
+                    AppNavigation(context = this@MainActivity)
                 }
             }
         }
@@ -41,50 +40,22 @@ class MainActivity : ComponentActivity() {
 
     override fun onDestroy() {
         super.onDestroy()
-        // Stop location updates when app is closed
         PhoneUtils.stopLocationUpdates()
     }
 
-    @Composable
-    fun MainNavigation() {
-        val navController = rememberNavController()
 
-        NavHost(navController, startDestination = "urgence") {
-            composable("urgence") {
-                UrgenceScreen(
-                    onEmergencyButtonClick = {
-                        handleEmergency()
-                    }
-                )
-            }
-            // Add other screen routes here
-        }
-    }
 
-    private fun handleEmergency() {
-        // Send SMS with location
-        PhoneUtils.sendLocationSms(
-            this,
-            emergencyContactNumber,
-            "HELP! I need urgent assistance!"
-        )
 
-        // Optional: Also make a phone call
-        // Uncomment if you want to automatically call after sending SMS
-        // PhoneUtils.makePhoneCall(this, emergencyContactNumber)
-    }
 
-    // Fix the method signature to properly override the parent method
-    // Use @Deprecated annotation to match the parent method in newer Android versions
     @Deprecated("Deprecated in Java")
     override fun onRequestPermissionsResult(
         requestCode: Int,
-        permissions: Array<String>, // Remove the 'out' modifier that caused the type mismatch
+        permissions: Array<String>,
         grantResults: IntArray
     ) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
 
-        // Re-start location updates if permissions were granted
+
         if (PhoneUtils.checkAndHandlePermissionResult(this, requestCode, grantResults)) {
             PhoneUtils.startLocationUpdates(this)
         }

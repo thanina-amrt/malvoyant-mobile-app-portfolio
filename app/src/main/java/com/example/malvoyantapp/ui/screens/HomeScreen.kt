@@ -20,7 +20,12 @@ import com.example.malvoyantapp.ui.theme.Typography
 @Composable
 fun HomeScreen(
     onNavigationClick: () -> Unit,
-    onDispositifStateClick: () -> Unit  ){
+    onDispositifStateClick: () -> Unit,
+    onUrgenceClick: () -> Unit = {},
+
+    onSettingsClick: () -> Unit = {},
+    onAidantClick: () -> Unit = {}
+) {
     val context = LocalContext.current
 
     Column(
@@ -39,16 +44,28 @@ fun HomeScreen(
             modifier = Modifier.padding(bottom = 32.dp)
         )
 
-        val buttons = listOf("Urgence", "Navigation", "Aide visuelle", "Mes Dispositifs", "Settings", "Aidant")
+        val buttons = listOf(
+            "Urgence",
+            "Navigation",
+            "Mes Dispositifs",
+            "Settings",
+            "Aidant"
+        )
 
         buttons.forEach { buttonText ->
             Button(
                 onClick = {
-                    if (buttonText == "Navigation") {
+                    if (buttonText == "Urgence") {
+                        onUrgenceClick()
+                    } else if (buttonText == "Navigation") {
                         onNavigationClick()
                     }
-                    else if (buttonText == "Mes Dispositifs") {
+                     else if (buttonText == "Mes Dispositifs") {
                         onDispositifStateClick()
+                    } else if (buttonText == "Settings") {
+                        onSettingsClick()
+                    } else if (buttonText == "Aidant") {
+                        onAidantClick()
                     }
                 },
                 modifier = Modifier
@@ -63,8 +80,7 @@ fun HomeScreen(
                 colors = ButtonDefaults.buttonColors(
                     containerColor = androidx.compose.ui.graphics.Color.Transparent,
                     contentColor = AppColors.White
-                ),
-
+                )
             ) {
                 Text(
                     text = buttonText,

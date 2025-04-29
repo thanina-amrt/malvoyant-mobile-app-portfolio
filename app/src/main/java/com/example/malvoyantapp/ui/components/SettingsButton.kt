@@ -14,9 +14,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 @Composable
-fun SettingsButton(text: String) {
+fun SettingsButton(
+    text: String,
+    onClick: () -> Unit
+) {
     OutlinedButton(
-        onClick = { /* TODO */ },
+        onClick = onClick,
         shape = RoundedCornerShape(8.dp),
         border = BorderStroke(1.dp, Color(0xFF60AFFF)),
         colors = ButtonDefaults.outlinedButtonColors(
@@ -26,7 +29,7 @@ fun SettingsButton(text: String) {
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 32.dp, vertical = 6.dp)
-            .height(56.dp)
+            .height(100.dp)
     ) {
         Text(
             text = text,
@@ -36,3 +39,4 @@ fun SettingsButton(text: String) {
         )
     }
 }
+

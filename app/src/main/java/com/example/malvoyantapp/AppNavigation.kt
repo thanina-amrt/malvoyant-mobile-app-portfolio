@@ -3,6 +3,7 @@ package com.example.malvoyantapp
 
 
 import SettingsScreen
+import android.content.Context
 import android.os.Build
 import androidx.annotation.RequiresApi
 import androidx.compose.runtime.Composable
@@ -11,16 +12,24 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.example.malvoyantapp.core.PhoneUtils
 import com.example.malvoyantapp.ui.screens.AidantCallScreen
 import com.example.malvoyantapp.ui.screens.AidantChoiceScreen
 import com.example.malvoyantapp.ui.screens.AidantConfigScreen
+import com.example.malvoyantapp.ui.screens.DevicesScreen
 import com.example.malvoyantapp.ui.screens.GuidageHaptiqueScreen
+import com.example.malvoyantapp.ui.screens.HomeScreen
+import com.example.malvoyantapp.ui.screens.ListePOIScreen
+import com.example.malvoyantapp.ui.screens.NavigationScreen
+import com.example.malvoyantapp.ui.screens.PointDepartScreen
+import com.example.malvoyantapp.ui.screens.UrgenceScreen
+import com.example.malvoyantapp.viewModels.DevicesViewModel
 
 @Composable
-fun AppNavigation(navController: NavHostController = rememberNavController()) {
+fun AppNavigation(context: Context, navController: NavHostController = rememberNavController()) {
     NavHost(
         navController = navController,
-        startDestination = AppRoutes.AidantChoice.route
+        startDestination = AppRoutes.HomeScreen.route
     ) {
         composable(AppRoutes.AidantChoice.route) {
             AidantChoiceScreen(
@@ -48,9 +57,20 @@ fun AppNavigation(navController: NavHostController = rememberNavController()) {
                 }
             )
         }
+        composable(AppRoutes.UrgenceCall.route) {
+            UrgenceScreen(
+                onEmergencyButtonClick = {
+                    PhoneUtils.handleEmergency(context, "1234")
+                }
+            )
+        }
         composable(AppRoutes.Settings.route) {
-            SettingsScreen ( onBackClick = {navController.popBackStack()
-            })
+            SettingsScreen(
+                onBackClick = {
+                    navController.popBackStack()
+                },
+                onHapticDetailClick = {navController.navigate(AppRoutes.GuidageHaptique.route)}
+            )
         }
         composable(AppRoutes.GuidageHaptique.route) {
             GuidageHaptiqueScreen(
@@ -59,6 +79,39 @@ fun AppNavigation(navController: NavHostController = rememberNavController()) {
                 }
             )
 
+        }
+        composable(AppRoutes.NavScreen.route) {
+            NavigationScreen(
+                onBackClick = {navController.popBackStack()},
+                onPointDepartClick = {navController.navigate(AppRoutes.PointDepart.route)}
+            )
+
+
+        }
+        composable(AppRoutes.PointDepart.route) {
+            PointDepartScreen(
+                onBackClick = {navController.popBackStack()},
+                onPointInteretClick = {navController.navigate(AppRoutes.PoiScreen.route)}
+            ) 
+
+
+        }
+        composable(AppRoutes.PoiScreen.route) {
+            ListePOIScreen(
+                onBackClick = {navController.popBackStack()}
+            )
+
+
+        }
+
+        composable(AppRoutes.HomeScreen.route){
+            HomeScreen(
+                onNavigationClick = {navController.navigate(AppRoutes.PoiScreen.route)},
+                onDispositifStateClick = {navController.navigate(AppRoutes.DeviceScreen.route)},
+                onUrgenceClick = {navController.navigate(AppRoutes.UrgenceCall.route)},
+                onSettingsClick = {navController.navigate(AppRoutes.Settings.route)},
+                onAidantClick = {navController.navigate(AppRoutes.AidantChoice.route)}
+            )
         }
 
     }
