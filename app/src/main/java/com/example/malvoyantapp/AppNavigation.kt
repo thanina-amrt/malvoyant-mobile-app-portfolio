@@ -38,7 +38,8 @@ fun AppNavigation(context: Context, navController: NavHostController = rememberN
                 },
                 onCallClick = {
                     navController.navigate(AppRoutes.AidantCall.route)
-                }
+                },
+                onBackClick = { navController.popBackStack()}
             )
         }
 
@@ -61,7 +62,8 @@ fun AppNavigation(context: Context, navController: NavHostController = rememberN
             UrgenceScreen(
                 onEmergencyButtonClick = {
                     PhoneUtils.handleEmergency(context, "1234")
-                }
+                },
+                onBackClick ={ navController.popBackStack()}
             )
         }
         composable(AppRoutes.Settings.route) {
@@ -106,7 +108,7 @@ fun AppNavigation(context: Context, navController: NavHostController = rememberN
 
         composable(AppRoutes.HomeScreen.route){
             HomeScreen(
-                onNavigationClick = {navController.navigate(AppRoutes.PoiScreen.route)},
+                onNavigationClick = {navController.navigate(AppRoutes.NavScreen.route)},
                 onDispositifStateClick = {navController.navigate(AppRoutes.DeviceScreen.route)},
                 onUrgenceClick = {navController.navigate(AppRoutes.UrgenceCall.route)},
                 onSettingsClick = {navController.navigate(AppRoutes.Settings.route)},

@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -30,7 +31,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 @Composable
-fun UrgenceScreen(onEmergencyButtonClick: () -> Unit) {
+fun UrgenceScreen(onEmergencyButtonClick: () -> Unit,onBackClick: () -> Unit) {
     var isButtonEnabled by remember { mutableStateOf(true) }
 
     Column(
@@ -91,5 +92,25 @@ fun UrgenceScreen(onEmergencyButtonClick: () -> Unit) {
 
 
         Box(modifier = Modifier.weight(0.1f))
+        OutlinedButton(
+            onClick = onBackClick,
+            shape = RoundedCornerShape(8.dp),
+            border = BorderStroke(1.dp, Color.White),
+            colors = ButtonDefaults.outlinedButtonColors(
+                containerColor = Color(0xFF1E289B),
+                contentColor = Color.White
+            ),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 32.dp)
+                .height(100.dp)
+        ) {
+            Text(
+                text = "Retour",
+                fontSize = 20.sp,
+                fontWeight = FontWeight.Medium
+
+            )
+        }
     }
 }

@@ -138,16 +138,26 @@ fun AidantConfigScreen(
             )
         }
 
-        Spacer(modifier = Modifier.height(24.dp))
+        Spacer(modifier = Modifier.height(60.dp))
 
-        TextButton(
+        OutlinedButton(
             onClick = onBackClick,
-            modifier = Modifier.padding(16.dp)
+            shape = RoundedCornerShape(8.dp),
+            border = BorderStroke(1.dp, Color.White),
+            colors = ButtonDefaults.outlinedButtonColors(
+                containerColor = Color(0xFF1E289B),
+                contentColor = Color.White
+            ),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 32.dp)
+                .height(100.dp)
         ) {
             Text(
                 text = "Retour",
-                color = Color.White,
-                fontSize = 16.sp
+                fontSize = 20.sp,
+                fontWeight = FontWeight.Medium
+
             )
         }
     }
