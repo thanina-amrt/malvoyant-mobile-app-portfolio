@@ -1,22 +1,21 @@
 {
   "project_info": {
-    "project_number": "282446669787",
-    "firebase_url": "https://videocallfunctionnality-default-rtdb.firebaseio.com",
-    "project_id": "videocallfunctionnality",
-    "storage_bucket": "videocallfunctionnality.firebasestorage.app"
+    "project_number": "937798072876",
+    "project_id": "helper-mobile-app",
+    "storage_bucket": "helper-mobile-app.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:282446669787:android:7fe089c18876352ff169fe",
+        "mobilesdk_app_id": "1:937798072876:android:8dc37114e665374aea6f89",
         "android_client_info": {
-          "package_name": "com.example.aidant"
+          "package_name": "com.bitwin.helperapp"
         }
       },
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyCgb6mHz0O5zxtyfu__9yR0q3YgxZNCk4I"
+          "current_key": "AIzaSyDQT6Wz9UoM5w1hR6yjCmrOT9FtlmVb1IU"
         }
       ],
       "services": {
@@ -27,7 +26,7 @@
     },
     {
       "client_info": {
-        "mobilesdk_app_id": "1:282446669787:android:5dd2e26f854d61a6f169fe",
+        "mobilesdk_app_id": "1:937798072876:android:4db51845763ee718ea6f89",
         "android_client_info": {
           "package_name": "com.example.malvoyantapp"
         }
@@ -35,26 +34,7 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyCgb6mHz0O5zxtyfu__9yR0q3YgxZNCk4I"
-        }
-      ],
-      "services": {
-        "appinvite_service": {
-          "other_platform_oauth_client": []
-        }
-      }
-    },
-    {
-      "client_info": {
-        "mobilesdk_app_id": "1:282446669787:android:afbff3fe9f255793f169fe",
-        "android_client_info": {
-          "package_name": "com.example.test_parametres"
-        }
-      },
-      "oauth_client": [],
-      "api_key": [
-        {
-          "current_key": "AIzaSyCgb6mHz0O5zxtyfu__9yR0q3YgxZNCk4I"
+          "current_key": "AIzaSyDQT6Wz9UoM5w1hR6yjCmrOT9FtlmVb1IU"
         }
       ],
       "services": {

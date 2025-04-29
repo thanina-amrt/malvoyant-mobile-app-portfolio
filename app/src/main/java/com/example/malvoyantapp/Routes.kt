@@ -20,5 +20,8 @@ sealed interface Route {
 
     @Serializable
     data object Devices: Route
+    
+    @Serializable
+    data object Itineraire : Route
 
 }

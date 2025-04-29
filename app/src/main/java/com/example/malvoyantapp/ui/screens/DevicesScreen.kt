@@ -39,14 +39,24 @@ fun DevicesScreen(viewModel: DevicesViewModel) {
             modifier = Modifier.padding(bottom = 32.dp)
         )
 
-        LazyColumn(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
-        ) {
-            items(devices) { device ->
-                DeviceCard(device = device)
+        if (devices.isEmpty()) {
+            Text(
+                text = "Aucun dispositif trouvé",
+                color = AppColors.White,
+                style = Typography.bodyLarge,
+                modifier = Modifier.padding(16.dp)
+            )
+        } else {
+            LazyColumn(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp)
+            ) {
+                items(devices) { device ->
+                    DeviceCard(device = device)
+
+                }
             }
         }
     }
@@ -68,28 +78,74 @@ fun DeviceCard(device: Device) {
     ) {
         Column(
             modifier = Modifier
+                .fillMaxWidth()
                 .padding(16.dp)
         ) {
+            // Serial Number en haut
             Text(
-                text = "Type: ${device.type}",
-                color = AppColors.White,
-                style = Typography.bodyLarge
+                text = ("Device id : ${device.deviceId.toString()}"),
+                color = AppColors.AccentYellow,
+                style = Typography.titleMedium,
+                modifier = Modifier.fillMaxWidth()
             )
-            Spacer(modifier = Modifier.height(8.dp))
+
+            Spacer(modifier = Modifier.height(12.dp))
+
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                DeviceInfoItem(
+                    label = "État",
+                    value = device.operationalStatus.toString(),
+                    modifier = Modifier.fillMaxWidth()
+                )
+                DeviceInfoItem(
+                    label = "Connexion",
+                    value = device.connectionStatus.toString(),
+                    modifier = Modifier.fillMaxWidth()
+                )
+                DeviceInfoItem(
+                    label = "Ultrasonic / Mpu Status",
+                    value = ("ultrasonic : ${device.ultrasonicStatus.toString()} " +
+                            "\nmpu : ${device.mpuStatus.toString()}"),
+                    modifier = Modifier.fillMaxWidth()
+                )
+                DeviceInfoItem(
+                    label = "Batterie",
+                    value = "${device.batteryLevel}%",
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun DeviceInfoItem(
+    label: String,
+    value: String,
+    modifier: Modifier = Modifier
+) {
+    Card(
+        modifier = modifier,
+        colors = CardDefaults.cardColors(
+            containerColor = AppColors.White.copy(alpha = 0.1f)
+        ),
+        shape = RoundedCornerShape(4.dp)
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 8.dp, vertical = 4.dp)
+        ) {
             Text(
-                text = "État: ${device.operationalStatus}",
+                text = label,
                 color = AppColors.White,
-                style = Typography.bodyLarge
+                style = Typography.bodyMedium
             )
-            Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Connexion: ${device.connectionStatus}",
-                color = AppColors.White,
-                style = Typography.bodyLarge
-            )
-            Spacer(modifier = Modifier.height(8.dp))
-            Text(
-                text = "Batterie: ${device.batteryLevel}%",
+                text = value,
                 color = AppColors.White,
                 style = Typography.bodyLarge
             )

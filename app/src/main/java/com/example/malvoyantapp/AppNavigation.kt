@@ -84,8 +84,9 @@ fun AppNavigation(context: Context, navController: NavHostController = rememberN
         }
         composable(AppRoutes.NavScreen.route) {
             NavigationScreen(
-                onBackClick = {navController.popBackStack()},
-                onPointDepartClick = {navController.navigate(AppRoutes.PointDepart.route)}
+                onBackClick = { navController.popBackStack() },
+                onPointDepartClick = { navController.navigate(AppRoutes.PointDepart.route) },
+                onStartNavigationClick = TODO()
             )
 
 

@@ -1,6 +1,7 @@
 package com.example.malvoyantapp.data.model.device
 
 enum class DeviceType {
+    RASPBERRY_PI,
     CEINTURE_INTELLIGENTE,
     CEINTURE_VIBRANTE,
     CEINTURE_NORMAL,
@@ -16,11 +17,22 @@ enum class DeviceType {
 
 enum class OperationalStatus {
     EN_SERVICE,
-    EN_VEILLE,
-    EN_MAINTENANCE
+    EN_PANNE,
 }
 
 enum class ConnectionStatus {
-    EN_LIGNE,
-    HORS_LIGNE
+    ACTIVE ,
+    INACTIVE
 }
+
+enum class MpuStatus {
+    OK ,
+    EN_PANNE
+}
+
+enum class UltrasonicStatus {
+    OK ,
+    EN_PANNE
+}
+
+
