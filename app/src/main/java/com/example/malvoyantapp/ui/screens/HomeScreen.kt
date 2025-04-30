@@ -29,7 +29,8 @@ fun HomeScreen(
     onDispositifStateClick: () -> Unit,
     onUrgenceClick: () -> Unit = {},
     onSettingsClick: () -> Unit = {},
-    onAidantClick: () -> Unit = {}
+    onAidantClick: () -> Unit = {} ,
+    onNavigateToObjectDetection : () -> Unit = {}
 ) {
     val context = LocalContext.current
 
@@ -112,6 +113,31 @@ fun HomeScreen(
                     style = Typography.bodyLarge
                 )
             }
+        }
+
+        Button(
+            onClick ={ onNavigateToObjectDetection()},
+            modifier = Modifier
+                .padding(horizontal = 2.dp, vertical = 2.dp)
+                .fillMaxWidth()
+                .height(80.dp)
+                .border(
+                    width = 2.dp,
+                    color = AppColors.White,
+                    shape = RoundedCornerShape(8.dp)
+                ),
+            colors = ButtonDefaults.buttonColors(
+                containerColor = androidx.compose.ui.graphics.Color.Transparent,
+                contentColor = AppColors.White
+            )
+
+        )
+        {
+            Text(
+                text = "Object detection",
+                color = AppColors.White,
+                style = Typography.bodyLarge
+            )
         }
     }
 }

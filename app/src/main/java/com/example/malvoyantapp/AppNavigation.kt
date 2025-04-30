@@ -24,6 +24,7 @@ import com.example.malvoyantapp.ui.screens.HomeScreen
 import com.example.malvoyantapp.ui.screens.ItineraireScreen
 import com.example.malvoyantapp.ui.screens.ListePOIScreen
 import com.example.malvoyantapp.ui.screens.NavigationScreen
+import com.example.malvoyantapp.ui.screens.ObjectDetectionScreen
 import com.example.malvoyantapp.ui.screens.PointDepartScreen
 import com.example.malvoyantapp.ui.screens.UrgenceScreen
 import com.example.malvoyantapp.viewModels.DevicesViewModel
@@ -68,7 +69,8 @@ fun AppNavigation(context: Context, navController: NavHostController = rememberN
             val navigationViewModel: NavigationViewModel = koinViewModel()
             ItineraireScreen(
                 viewModel = navigationViewModel,
-                onBackClick = { navController.popBackStack() }
+                onBackClick = { navController.popBackStack() } ,
+                onObjectDetectClick = {navController.navigate(AppRoutes.ObjectDetector.route)}
             )
         }
 
@@ -135,13 +137,23 @@ fun AppNavigation(context: Context, navController: NavHostController = rememberN
 
         }
 
+        composable(AppRoutes.ObjectDetector.route) {
+            ObjectDetectionScreen (
+                onBackPressed = {
+                    navController.popBackStack()
+                }
+            )
+        }
+
         composable(AppRoutes.HomeScreen.route){
             HomeScreen(
                 onNavigationClick = {navController.navigate(AppRoutes.NavScreen.route)},
                 onDispositifStateClick = {navController.navigate(AppRoutes.DeviceScreen.route)},
                 onUrgenceClick = {navController.navigate(AppRoutes.UrgenceCall.route)},
                 onSettingsClick = {navController.navigate(AppRoutes.Settings.route)},
-                onAidantClick = {navController.navigate(AppRoutes.AidantChoice.route)}
+                onAidantClick = {navController.navigate(AppRoutes.AidantChoice.route)} ,
+                onNavigateToObjectDetection = {navController.navigate((AppRoutes.ObjectDetector.route))}
+
             )
         }
 

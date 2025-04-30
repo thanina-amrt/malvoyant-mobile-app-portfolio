@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="4dp"
+    app:cardCornerRadius="8dp"
+    app:cardBackgroundColor="@color/dark_blue"
+    android:focusable="true"
+    android:clickable="true"
+    android:foreground="?android:attr/selectableItemBackground"
+    android:contentDescription="Detected object item">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="12dp">
+
+        <!-- Object Icon based on class -->
+        <ImageView
+            android:id="@+id/objectIcon"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_gravity="center_vertical"
+            app:tint="@color/white"
+            android:contentDescription="Object icon" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:layout_marginStart="12dp">
+
+            <!-- Object Class with Confidence -->
+            <TextView
+                android:id="@+id/objectClass"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="18sp"
+                android:textColor="@color/white"
+                android:textStyle="bold"
+                tools:text="Car (95%)" />
+
+            <!-- OCR Detected Text with limitations to prevent oversized boxes -->
+            <TextView
+                android:id="@+id/ocrText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="16sp"
+                android:textColor="@color/light_yellow"
+                android:layout_marginTop="4dp"
+                android:padding="2dp"
+                android:ellipsize="end"
+                android:maxLines="2"
+                tools:text="Text: ABC-123"
+                android:textDirection="rtl"
+                android:layoutDirection="rtl"
+                android:fontFamily="@font/amiri" />
+
+            <!-- Position information -->
+            <TextView
+                android:id="@+id/positionInfo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="14sp"
+                android:textColor="@color/light_gray"
+                android:layout_marginTop="2dp"
+                tools:text="Center, 2 meters away" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</androidx.cardview.widget.CardView>

@@ -19,7 +19,8 @@ import com.example.malvoyantapp.viewModels.NavigationViewModel.NavigationState
 @Composable
 fun ItineraireScreen(
     viewModel: NavigationViewModel,
-    onBackClick: () -> Unit
+    onBackClick: () -> Unit ,
+    onObjectDetectClick: () -> Unit
 ) {
     val navigationState by viewModel.navigationState.collectAsState()
     val currentInstruction by viewModel.currentInstruction.collectAsState()
@@ -99,6 +100,22 @@ fun ItineraireScreen(
 
         Spacer(modifier = Modifier.weight(1f))
 
+        Button(
+            onClick = onObjectDetectClick,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(16.dp)
+                .height(56.dp),
+            colors = ButtonDefaults.buttonColors(
+                containerColor = AppColors.White.copy(alpha = 0.2f)
+            )
+        ) {
+            Text(
+                text = "Object detection",
+                color = AppColors.White,
+                style = Typography.bodyLarge
+            )
+        }
         Button(
             onClick = onBackClick,
             modifier = Modifier

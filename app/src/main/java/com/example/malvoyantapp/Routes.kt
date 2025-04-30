@@ -24,4 +24,6 @@ sealed interface Route {
     @Serializable
     data object Itineraire : Route
 
+    @Serializable
+    data object ObjectDeetector : Route
 }

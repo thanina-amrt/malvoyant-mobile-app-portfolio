@@ -14,4 +14,5 @@ sealed class AppRoutes(val route: String) {
     object DeviceScreen : AppRoutes("DeviceScreen")
     object Itineraire : AppRoutes("itineraire")
     object CategoriePOI : AppRoutes("CategoriePOI")
+    object ObjectDetector : AppRoutes("ObjectDetector")
 }
