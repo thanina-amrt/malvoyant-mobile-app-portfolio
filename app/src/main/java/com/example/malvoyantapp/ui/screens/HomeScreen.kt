@@ -28,7 +28,6 @@ fun HomeScreen(
     onNavigationClick: () -> Unit,
     onDispositifStateClick: () -> Unit,
     onUrgenceClick: () -> Unit = {},
-
     onSettingsClick: () -> Unit = {},
     onAidantClick: () -> Unit = {}
 ) {

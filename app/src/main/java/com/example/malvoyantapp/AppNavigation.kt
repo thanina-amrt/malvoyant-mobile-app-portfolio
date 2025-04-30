@@ -5,6 +5,7 @@ package com.example.malvoyantapp
 import SettingsScreen
 import android.content.Context
 import android.os.Build
+import androidx.activity.viewModels
 import androidx.annotation.RequiresApi
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -16,14 +17,18 @@ import com.example.malvoyantapp.core.PhoneUtils
 import com.example.malvoyantapp.ui.screens.AidantCallScreen
 import com.example.malvoyantapp.ui.screens.AidantChoiceScreen
 import com.example.malvoyantapp.ui.screens.AidantConfigScreen
+import com.example.malvoyantapp.ui.screens.CategoriesPOIScreen
 import com.example.malvoyantapp.ui.screens.DevicesScreen
 import com.example.malvoyantapp.ui.screens.GuidageHaptiqueScreen
 import com.example.malvoyantapp.ui.screens.HomeScreen
+import com.example.malvoyantapp.ui.screens.ItineraireScreen
 import com.example.malvoyantapp.ui.screens.ListePOIScreen
 import com.example.malvoyantapp.ui.screens.NavigationScreen
 import com.example.malvoyantapp.ui.screens.PointDepartScreen
 import com.example.malvoyantapp.ui.screens.UrgenceScreen
 import com.example.malvoyantapp.viewModels.DevicesViewModel
+import com.example.malvoyantapp.viewModels.NavigationViewModel
+import org.koin.androidx.compose.koinViewModel
 
 @Composable
 fun AppNavigation(context: Context, navController: NavHostController = rememberNavController()) {
@@ -31,6 +36,7 @@ fun AppNavigation(context: Context, navController: NavHostController = rememberN
         navController = navController,
         startDestination = AppRoutes.HomeScreen.route
     ) {
+
         composable(AppRoutes.AidantChoice.route) {
             AidantChoiceScreen(
                 onConfigurationClick = {
@@ -48,6 +54,21 @@ fun AppNavigation(context: Context, navController: NavHostController = rememberN
                 onBackClick = {
                     navController.popBackStack()
                 }
+            )
+        }
+        composable(AppRoutes.DeviceScreen.route) {
+
+            val devicesViewModel: DevicesViewModel = koinViewModel()
+            DevicesScreen(
+                viewModel = devicesViewModel,
+                onBackClick = {navController.popBackStack()}
+            )
+        }
+        composable(AppRoutes.Itineraire.route) {
+            val navigationViewModel: NavigationViewModel = koinViewModel()
+            ItineraireScreen(
+                viewModel = navigationViewModel,
+                onBackClick = { navController.popBackStack() }
             )
         }
 
@@ -86,7 +107,7 @@ fun AppNavigation(context: Context, navController: NavHostController = rememberN
             NavigationScreen(
                 onBackClick = { navController.popBackStack() },
                 onPointDepartClick = { navController.navigate(AppRoutes.PointDepart.route) },
-                onStartNavigationClick = TODO()
+                onStartNavigationClick = { navController.navigate(AppRoutes.Itineraire.route) }
             )
 
 
@@ -94,13 +115,20 @@ fun AppNavigation(context: Context, navController: NavHostController = rememberN
         composable(AppRoutes.PointDepart.route) {
             PointDepartScreen(
                 onBackClick = {navController.popBackStack()},
-                onPointInteretClick = {navController.navigate(AppRoutes.PoiScreen.route)}
+                onPointInteretClick = {navController.navigate(AppRoutes.CategoriePOI.route)}
             ) 
 
 
         }
         composable(AppRoutes.PoiScreen.route) {
             ListePOIScreen(
+                onBackClick = {navController.popBackStack()}
+            )
+
+
+        }
+        composable(AppRoutes.CategoriePOI.route) {
+            CategoriesPOIScreen(
                 onBackClick = {navController.popBackStack()}
             )
 

@@ -75,7 +75,7 @@ fun NavigationScreen(
         }
 
         // Single line buttons
-        val secondaryButtons = listOf("Aidant", "Retour")
+        val secondaryButtons = listOf( "Retour")
 
         secondaryButtons.forEach { buttonText ->
             Button(

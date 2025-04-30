@@ -15,7 +15,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
-@Database(entities = [Device::class, SettingsPreference::class], version = 2)
+@Database(entities = [Device::class, SettingsPreference::class], version = 3)
 @TypeConverters(Converters::class)
 abstract class AppDatabase : RoomDatabase() {
     abstract fun deviceDao(): DeviceDao
@@ -33,7 +33,8 @@ abstract class AppDatabase : RoomDatabase() {
                     "app_database"
                 )
 
-                // Add migration strategy
+                // Add migration strategy - we'll use destructive migration for simplicity
+                // In a production app, you should implement proper migrations
                 builder.fallbackToDestructiveMigration()
 
                 // Add callback if scope is provided
@@ -58,18 +59,23 @@ abstract class AppDatabase : RoomDatabase() {
                             super.onOpen(db)
                             // Check if settings exist and create if not
                             coroutineScope.launch(Dispatchers.IO) {
-                                val dao = INSTANCE?.settingsPreferenceDao()
-                                dao?.getSettings()?.collect { settings ->
-                                    if (settings == null) {
-                                        dao.insertSettings(
-                                            SettingsPreference(
-                                                id = 1,
-                                                isVocalActive = true,
-                                                isHapticActive = false,
-                                                isSmsActive = false
+                                try {
+                                    val dao = INSTANCE?.settingsPreferenceDao()
+                                    dao?.getSettings()?.collect { settings ->
+                                        if (settings == null) {
+                                            dao.insertSettings(
+                                                SettingsPreference(
+                                                    id = 1,
+                                                    isVocalActive = true,
+                                                    isHapticActive = false,
+                                                    isSmsActive = false
+                                                )
                                             )
-                                        )
+                                        }
                                     }
+                                } catch (e: Exception) {
+                                    // Log the error but don't crash the app
+                                    android.util.Log.e("AppDatabase", "Error checking settings", e)
                                 }
                             }
                         }

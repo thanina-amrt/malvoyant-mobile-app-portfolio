@@ -1,27 +1,33 @@
 package com.example.malvoyantapp.ui.screens
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.example.malvoyantapp.data.model.device.Device
 import com.example.malvoyantapp.ui.theme.AppColors
 import com.example.malvoyantapp.ui.theme.Typography
 import com.example.malvoyantapp.viewModels.DevicesViewModel
 
 @Composable
-fun DevicesScreen(viewModel: DevicesViewModel) {
+fun DevicesScreen(viewModel: DevicesViewModel,onBackClick: () -> Unit) {
     val devices by viewModel.devices.collectAsState()
 
     Column(
@@ -58,6 +64,26 @@ fun DevicesScreen(viewModel: DevicesViewModel) {
 
                 }
             }
+        }
+        OutlinedButton(
+            onClick = onBackClick,
+            shape = RoundedCornerShape(8.dp),
+            border = BorderStroke(1.dp, Color.White),
+            colors = ButtonDefaults.outlinedButtonColors(
+                containerColor = Color(0xFF1E289B),
+                contentColor = Color.White
+            ),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 32.dp)
+                .height(100.dp)
+        ) {
+            Text(
+                text = "Retour",
+                fontSize = 20.sp,
+                fontWeight = FontWeight.Medium
+
+            )
         }
     }
 }
