@@ -8,12 +8,16 @@ import android.os.Build
 import androidx.activity.viewModels
 import androidx.annotation.RequiresApi
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.malvoyantapp.core.PhoneUtils
+import com.example.malvoyantapp.data.model.AppDatabase
+import com.example.malvoyantapp.data.repository.SettingsRepository
 import com.example.malvoyantapp.ui.screens.AidantCallScreen
 import com.example.malvoyantapp.ui.screens.AidantChoiceScreen
 import com.example.malvoyantapp.ui.screens.AidantConfigScreen
@@ -29,6 +33,8 @@ import com.example.malvoyantapp.ui.screens.PointDepartScreen
 import com.example.malvoyantapp.ui.screens.UrgenceScreen
 import com.example.malvoyantapp.viewModels.DevicesViewModel
 import com.example.malvoyantapp.viewModels.NavigationViewModel
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import org.koin.androidx.compose.koinViewModel
 
 @Composable
@@ -82,13 +88,23 @@ fun AppNavigation(context: Context, navController: NavHostController = rememberN
             )
         }
         composable(AppRoutes.UrgenceCall.route) {
+            val context = LocalContext.current
+            val scope = rememberCoroutineScope()
+            val settingsRepository = SettingsRepository(AppDatabase.getDatabase(context).settingsPreferenceDao())
+
             UrgenceScreen(
                 onEmergencyButtonClick = {
-                    PhoneUtils.handleEmergency(context, "1234")
+                    scope.launch {
+                        PhoneUtils.handleEmergency(context, "1234") {
+
+                            settingsRepository.settingsFlow.first().isSmsActive
+                        }
+                    }
                 },
-                onBackClick ={ navController.popBackStack()}
+                onBackClick = { navController.popBackStack() }
             )
         }
+
         composable(AppRoutes.Settings.route) {
             SettingsScreen(
                 onBackClick = {

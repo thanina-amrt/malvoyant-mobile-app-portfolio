@@ -13,6 +13,9 @@ import android.telephony.SmsManager
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import com.example.malvoyantapp.MainActivity
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 
 object PhoneUtils {
     const val PERMISSION_REQUEST_CODE = 1
@@ -160,14 +163,25 @@ object PhoneUtils {
             else -> false
         }
     }
-    fun handleEmergency(context: Context, phoneNumber: String) {
-        sendLocationSms(
-            context,
-            phoneNumber,
-            "HELP! I need urgent assistance!"
-        )
-        makePhoneCall(context, phoneNumber)
+    fun handleEmergency(
+        context: Context,
+        phoneNumber: String,
+        shouldSendSms: suspend () -> Boolean // lambda to check SMS setting
+    ) {
+        // Using coroutine because Room operations are suspend functions
+        CoroutineScope(Dispatchers.Main).launch {
+            val sendSms = shouldSendSms()
+            if (sendSms) {
+                sendLocationSms(
+                    context,
+                    phoneNumber,
+                    "HELP! I need urgent assistance!"
+                )
+            }
+            makePhoneCall(context, phoneNumber)
+        }
     }
+
 
 
 
