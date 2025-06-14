@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:gravity="center">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Test des Sons - Guidage Vocal"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="32dp"
+        android:gravity="center" />
+
+    <!-- Section: Sons directs -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Sons directs (MediaPlayer)"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="16dp" />
+
+    <Button
+        android:id="@+id/btnSonDebut"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Son Début Navigation (Direct)"
+        android:layout_marginBottom="8dp" />
+
+    <Button
+        android:id="@+id/btnSonFin"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Son Fin Navigation (Direct)"
+        android:layout_marginBottom="8dp" />
+
+    <Button
+        android:id="@+id/btnSonAlerte"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Son Alerte Obstacle (Direct)"
+        android:layout_marginBottom="24dp" />
+
+    <!-- Section: Guidage vocal -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Méthodes GuidageVocal"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="16dp" />
+
+    <Button
+        android:id="@+id/btnGuidageDebut"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Guidage - Son Début"
+        android:layout_marginBottom="8dp" />
+
+    <Button
+        android:id="@+id/btnGuidageFin"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Guidage - Son Fin"
+        android:layout_marginBottom="8dp" />
+
+    <Button
+        android:id="@+id/btnGuidageAlerte"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Guidage - Son Alerte"
+        android:layout_marginBottom="24dp" />
+
+    <!-- Section: Test complet -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Test Navigation Complète"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="16dp" />
+
+    <Button
+        android:id="@+id/btnTestNavigation"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Lancer Navigation Test"
+        android:background="@android:color/holo_green_light"
+        android:textColor="@android:color/white"
+        android:textStyle="bold" />
+
+</LinearLayout>
