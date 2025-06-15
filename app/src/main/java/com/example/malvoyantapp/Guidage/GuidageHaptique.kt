@@ -1,6 +1,5 @@
 package com.example.malvoyantapp.Guidage
 
-
 import android.content.Context
 import android.os.Build
 import android.os.VibrationEffect
@@ -13,9 +12,9 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 
 class GuidageHaptique(
-    private val context: Context,
-    private val settingsDao: SettingsPreferenceDao
-) {
+    context: Context,
+    settingsDao: SettingsPreferenceDao
+) : Guidage(context, settingsDao) {
 
     private var vibrator: Vibrator? = null
 
@@ -73,6 +72,38 @@ class GuidageHaptique(
         vibrator?.vibrate(effect)
     }
 
+    // Implémentation des méthodes abstraites de Guidage
+    override fun alerterObstacle() {
+        if (!isHapticGuidanceEnabledSync()) return
+
+        // Pattern : pause initiale, puis 3 vibrations de 300ms avec pauses de 200ms
+        val pattern = longArrayOf(0, 300, 200, 300, 200, 300)
+        val effect = VibrationEffect.createWaveform(pattern, -1) // -1 = ne pas répéter
+        vibrate(effect)
+    }
+
+    override suspend fun alerterObstacleSuspend() {
+        if (!isHapticGuidanceEnabled()) return
+        alerterObstacle()
+    }
+
+    override suspend fun isGuidageEnabled(): Boolean {
+        return isHapticGuidanceEnabled()
+    }
+
+    override suspend fun getSettings(): SettingsPreference? {
+        return settingsDao.getSettings().first()
+    }
+
+    override fun observeSettings(): Flow<SettingsPreference?> {
+        return settingsDao.getSettings()
+    }
+
+    override fun libererRessources() {
+        stopVibration()
+        vibrator = null
+    }
+
     /**
      * Bip court : Succès
      * Vibration courte de 200ms pour indiquer une action réussie
@@ -112,52 +143,9 @@ class GuidageHaptique(
     }
 
     /**
-     * Bip répétitif : Alerte/Danger
-     * Série de 3 vibrations répétitives pour indiquer une alerte
-     */
-    fun alert() {
-        if (!isHapticGuidanceEnabledSync()) return
-
-        // Pattern : pause initiale, puis 3 vibrations de 300ms avec pauses de 200ms
-        val pattern = longArrayOf(0, 300, 200, 300, 200, 300)
-        val effect = VibrationEffect.createWaveform(pattern, -1) // -1 = ne pas répéter
-        vibrate(effect)
-    }
-
-    /**
-     * Version suspendante de alert
-     */
-    suspend fun alertSuspend() {
-        if (!isHapticGuidanceEnabled()) return
-        alert()
-    }
-
-    /**
      * Arrête toute vibration en cours
      */
     fun stopVibration() {
         vibrator?.cancel()
-    }
-
-    /**
-     * Obtient les paramètres actuels
-     */
-    suspend fun getSettings(): SettingsPreference? {
-        return settingsDao.getSettings().first()
-    }
-
-    /**
-     * Flow pour observer les changements de paramètres
-     */
-    fun observeSettings(): Flow<SettingsPreference?> {
-        return settingsDao.getSettings()
-    }
-
-    /**
-     * Libère les ressources
-     */
-    fun libererRessources() {
-        stopVibration()
-        vibrator = null
     }
 }

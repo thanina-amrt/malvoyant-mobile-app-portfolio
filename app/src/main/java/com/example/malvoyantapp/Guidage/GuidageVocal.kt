@@ -17,10 +17,10 @@ import kotlinx.coroutines.runBlocking
 import java.util.*
 
 class GuidageVocal(
-    private val context: Context,
-    private val settingsDao: SettingsPreferenceDao,
+    context: Context,
+    settingsDao: SettingsPreferenceDao,
     private val onInitComplete: () -> Unit = {}
-) : TextToSpeech.OnInitListener {
+) : Guidage(context, settingsDao), TextToSpeech.OnInitListener {
 
     private var textToSpeech: TextToSpeech? = null
     private var isInitialized = false
@@ -92,6 +92,43 @@ class GuidageVocal(
         }
     }
 
+    // Implémentation des méthodes abstraites de Guidage
+    override fun alerterObstacle() {
+        if (!isVocalGuidanceEnabledSync()) return
+        playSound(R.raw.obstacle_alert)
+    }
+
+    override suspend fun alerterObstacleSuspend() {
+        if (!isVocalGuidanceEnabled()) return
+        alerterObstacle()
+    }
+
+    override suspend fun isGuidageEnabled(): Boolean {
+        return isVocalGuidanceEnabled()
+    }
+
+    override suspend fun getSettings(): SettingsPreference? {
+        return settingsDao.getSettings().first()
+    }
+
+    override fun observeSettings(): Flow<SettingsPreference?> {
+        return settingsDao.getSettings()
+    }
+
+    override fun libererRessources() {
+        textToSpeech?.stop()
+        textToSpeech?.shutdown()
+        textToSpeech = null
+
+        toneGenerator?.release()
+        toneGenerator = null
+
+        mediaPlayer?.release()
+        mediaPlayer = null
+
+        isInitialized = false
+    }
+
     /**
      * Méthode générique pour jouer un son MP3
      */
@@ -106,6 +143,7 @@ class GuidageVocal(
         mediaPlayer?.start()
     }
 
+    // Méthodes individuelles pour compatibilité avec l'ancien code
     fun jouerSonDebutNavigation() {
         if (!isVocalGuidanceEnabledSync()) return
         playSound(R.raw.start_navigation)
@@ -114,11 +152,6 @@ class GuidageVocal(
     fun jouerSonFinNavigation() {
         if (!isVocalGuidanceEnabledSync()) return
         playSound(R.raw.end_navigation)
-    }
-
-    fun jouerAlerteObjet() {
-        if (!isVocalGuidanceEnabledSync()) return
-        playSound(R.raw.obstacle_alert)
     }
 
     fun jouerAlerteDeviation() {
@@ -134,6 +167,36 @@ class GuidageVocal(
             player.release()
         }
         mediaPlayer = null
+    }
+
+    /**
+     * Méthode complète qui combine son + annonce pour le début de navigation
+     */
+    fun commencerNavigationComplete() {
+        if (!isVocalGuidanceEnabledSync()) return
+
+        // Jouer le son d'abord
+        playSound(R.raw.start_navigation)
+
+        // Puis annoncer après un délai pour que le son se termine
+        Handler(Looper.getMainLooper()).postDelayed({
+            annoncerDebutNavigation()
+        }, 1500) // Délai pour laisser le son se jouer
+    }
+
+    /**
+     * Méthode complète qui combine son + annonce pour la fin de navigation
+     */
+    fun terminerNavigationComplete() {
+        if (!isVocalGuidanceEnabledSync()) return
+
+        // Jouer le son d'abord
+        playSound(R.raw.end_navigation)
+
+        // Puis annoncer après un délai pour que le son se termine
+        Handler(Looper.getMainLooper()).postDelayed({
+            annoncerFinNavigation()
+        }, 1500) // Délai pour laisser le son se jouer
     }
 
     /**
@@ -199,46 +262,33 @@ class GuidageVocal(
     }
 
     /**
-     * Méthode principale pour le guidage vocal
+     * Méthode principale pour le guidage vocal (version simplifiée sans début/fin automatiques)
      */
     fun guidageVocal(commandes: List<Command>) {
         if (!isVocalGuidanceEnabledSync()) return
 
-        // Jouer le son de début
-        jouerSonDebutNavigation()
+        when {
+            commandes.isEmpty() -> {
+                val messageArrivee = "Félicitations ! Vous êtes arrivé à destination"
+                parler(messageArrivee)
+                Handler(Looper.getMainLooper()).postDelayed({
+                    terminerNavigationComplete()
+                }, 2000)
+            }
 
-        // Attendre un peu puis annoncer le début
-        Handler(Looper.getMainLooper()).postDelayed({
-            annoncerDebutNavigation()
+            commandes.size == 1 -> {
+                val instruction = interpreterCommande(commandes[0])
+                parler(instruction)
+                Handler(Looper.getMainLooper()).postDelayed({
+                    terminerNavigationComplete()
+                }, 3000)
+            }
 
-            // Attendre puis commencer les instructions
-            Handler(Looper.getMainLooper()).postDelayed({
-                when {
-                    commandes.isEmpty() -> {
-                        val messageArrivee = "Félicitations ! Vous êtes arrivé à destination"
-                        parler(messageArrivee)
-                        Handler(Looper.getMainLooper()).postDelayed({
-                            annoncerFinNavigation()
-                            jouerSonFinNavigation()
-                        }, 2000)
-                    }
-
-                    commandes.size == 1 -> {
-                        val instruction = interpreterCommande(commandes[0])
-                        parler(instruction)
-                        Handler(Looper.getMainLooper()).postDelayed({
-                            annoncerFinNavigation()
-                            jouerSonFinNavigation()
-                        }, 3000)
-                    }
-
-                    else -> {
-                        // Traitement séquentiel des commandes multiples
-                        traiterCommandesSequentiellement(commandes, 0)
-                    }
-                }
-            }, 2000)
-        }, 1000)
+            else -> {
+                // Traitement séquentiel des commandes multiples
+                traiterCommandesSequentiellement(commandes, 0)
+            }
+        }
     }
 
     /**
@@ -263,8 +313,7 @@ class GuidageVocal(
         if (index >= commandes.size) {
             // Fin des commandes
             Handler(Looper.getMainLooper()).postDelayed({
-                annoncerFinNavigation()
-                jouerSonFinNavigation()
+                terminerNavigationComplete()
             }, 1000)
             return
         }
@@ -316,20 +365,6 @@ class GuidageVocal(
         arreterSon()
     }
 
-    fun libererRessources() {
-        textToSpeech?.stop()
-        textToSpeech?.shutdown()
-        textToSpeech = null
-
-        toneGenerator?.release()
-        toneGenerator = null
-
-        mediaPlayer?.release()
-        mediaPlayer = null
-
-        isInitialized = false
-    }
-
     /**
      * Vérifie si le service TTS est prêt
      */
@@ -359,58 +394,4 @@ class GuidageVocal(
             }
         }
     }
-
-    /**
-     * Obtient les paramètres actuels de façon asynchrone
-     */
-    suspend fun getSettings(): SettingsPreference? {
-        return settingsDao.getSettings().first()
-    }
-
-    /**
-     * Flow pour observer les changements de paramètres
-     */
-    fun observeSettings(): Flow<SettingsPreference?> {
-        return settingsDao.getSettings()
-    }
-}
-
-/**
- * Classe utilitaire pour créer des exemples de commandes
- */
-object ExemplesCommandes {
-
-    fun exempleDestinationProche(): List<Command> = listOf(
-        Command.Walk(5.2)
-    )
-
-    fun exempleAvecRotation(): List<Command> = listOf(
-        Command.Rotate(45),
-        Command.Walk(10.0)
-    )
-
-    fun exempleComplexe(): List<Command> = listOf(
-        Command.Rotate(-30),
-        Command.Walk(15.5),
-        Command.Rotate(90),
-        Command.Walk(8.3)
-    )
-
-    fun exempleArrivee(): List<Command> = emptyList()
-
-    fun exempleNavigationLongue(): List<Command> = listOf(
-        Command.Rotate(-90),
-        Command.Walk(25.0),
-        Command.Rotate(45),
-        Command.Walk(12.5),
-        Command.Rotate(90),
-        Command.Walk(8.0)
-    )
-
-    fun exempleRotationsMultiples(): List<Command> = listOf(
-        Command.Rotate(30),
-        Command.Rotate(-60),
-        Command.Rotate(90),
-        Command.Walk(15.0)
-    )
 }

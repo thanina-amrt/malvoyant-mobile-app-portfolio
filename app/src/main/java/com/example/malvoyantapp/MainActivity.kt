@@ -123,7 +123,7 @@ class MainActivity : ComponentActivity() {
                         modifier = Modifier.fillMaxSize(),
                         color = MaterialTheme.colorScheme.background
                     ) {
-                        AppNavigation(context = this@MainActivity)
+                        AppNavigation(context = this@MainActivity, settingsDao = database.settingsPreferenceDao())
                     }
                 }
             }

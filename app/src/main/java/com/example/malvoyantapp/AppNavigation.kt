@@ -8,6 +8,7 @@ import android.os.Build
 import androidx.activity.viewModels
 import androidx.annotation.RequiresApi
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -15,8 +16,10 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.example.malvoyantapp.Guidage.GuidageManager
 import com.example.malvoyantapp.core.PhoneUtils
 import com.example.malvoyantapp.data.model.AppDatabase
+import com.example.malvoyantapp.data.model.settings.SettingsPreferenceDao
 import com.example.malvoyantapp.data.repository.SettingsRepository
 import com.example.malvoyantapp.ui.screens.AidantCallScreen
 import com.example.malvoyantapp.ui.screens.AidantChoiceScreen
@@ -38,7 +41,14 @@ import kotlinx.coroutines.launch
 import org.koin.androidx.compose.koinViewModel
 
 @Composable
-fun AppNavigation(context: Context, navController: NavHostController = rememberNavController()) {
+fun AppNavigation(context: Context, navController: NavHostController = rememberNavController(),settingsDao: SettingsPreferenceDao) {
+    val context = LocalContext.current
+    val coroutineScope = rememberCoroutineScope()
+
+
+    val guidageManager = remember {
+        GuidageManager(context, settingsDao, coroutineScope)
+    }
     NavHost(
         navController = navController,
         startDestination = AppRoutes.HomeScreen.route
@@ -125,7 +135,10 @@ fun AppNavigation(context: Context, navController: NavHostController = rememberN
             NavigationScreen(
                 onBackClick = { navController.popBackStack() },
                 onPointDepartClick = { navController.navigate(AppRoutes.PointDepart.route) },
-                onStartNavigationClick = { navController.navigate(AppRoutes.Itineraire.route) }
+                onStartNavigationClick = {
+                    navController.navigate(AppRoutes.Itineraire.route)
+                },
+                guidageManager = guidageManager
             )
 
 
