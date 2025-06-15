@@ -11,6 +11,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.example.malvoyantapp.Guidage.GuidageManager
 import com.example.malvoyantapp.ui.theme.AppColors
 import com.example.malvoyantapp.ui.theme.Typography
 import com.example.malvoyantapp.viewModels.NavigationViewModel
@@ -19,8 +20,9 @@ import com.example.malvoyantapp.viewModels.NavigationViewModel.NavigationState
 @Composable
 fun ItineraireScreen(
     viewModel: NavigationViewModel,
-    onBackClick: () -> Unit ,
-    onObjectDetectClick: () -> Unit
+    onEndNavigationClick: () -> Unit ,
+    onObjectDetectClick: () -> Unit,
+    guidageManager: GuidageManager? = null
 ) {
     val navigationState by viewModel.navigationState.collectAsState()
     val currentInstruction by viewModel.currentInstruction.collectAsState()
@@ -117,7 +119,8 @@ fun ItineraireScreen(
             )
         }
         Button(
-            onClick = onBackClick,
+            onClick = {guidageManager?.terminerNavigation()
+                onEndNavigationClick()},
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(16.dp)

@@ -84,9 +84,11 @@ fun AppNavigation(context: Context, navController: NavHostController = rememberN
         composable(AppRoutes.Itineraire.route) {
             val navigationViewModel: NavigationViewModel = koinViewModel()
             ItineraireScreen(
+
+                onEndNavigationClick = { navController.popBackStack() },
+                onObjectDetectClick = { navController.navigate(AppRoutes.ObjectDetector.route) },
                 viewModel = navigationViewModel,
-                onBackClick = { navController.popBackStack() } ,
-                onObjectDetectClick = {navController.navigate(AppRoutes.ObjectDetector.route)}
+                guidageManager = guidageManager
             )
         }
 
